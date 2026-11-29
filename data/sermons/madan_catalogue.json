@@ -1,6 +1,6 @@
 {
   "source": "Falconer Madan, 'Dr. Pusey's Sermons Arranged in Order of the Texts,' Appendix B to Life of Edward Bouverie Pusey, vol. IV, printed pp.447–453; owner-supplied HathiTrust scan",
-  "transcription_note": "Edited manual transcription of 1897 index; source spelling, biblical references and apparent OCR/citation anomalies should be checked against the preserved scan. Entries with no volume reference are retained as unresolved.",
+  "transcription_note": "Edited manual transcription of 1897 index; source spelling, biblical references and apparent OCR/citation anomalies should be checked against the preserved scan. Entries with no volume reference are retained as unresolved. Three untitled entries (m023, m100, m111) omitted from the public catalogue at the owner's request; original numbering retained.",
   "entries": [
     {
       "id": "m001",
@@ -266,16 +266,6 @@
         "PC:345"
       ],
       "date": null,
-      "source_appendix": "Falconer Madan, Appendix B (1897)",
-      "match_status": "pending"
-    },
-    {
-      "id": "m023",
-      "order": 23,
-      "scripture": "Song 2:10",
-      "title": "Sermon not titled in Appendix B",
-      "refs": [],
-      "date": "unknown",
       "source_appendix": "Falconer Madan, Appendix B (1897)",
       "match_status": "pending"
     },
@@ -1207,16 +1197,6 @@
       "match_status": "pending"
     },
     {
-      "id": "m100",
-      "order": 100,
-      "scripture": "John 13:34",
-      "title": "Untitled sermon (Appendix A reference)",
-      "refs": [],
-      "date": "unknown",
-      "source_appendix": "Falconer Madan, Appendix B (1897)",
-      "match_status": "pending"
-    },
-    {
       "id": "m101",
       "order": 101,
       "scripture": "John 13:34-35",
@@ -1334,16 +1314,6 @@
         "US1"
       ],
       "date": "1846",
-      "source_appendix": "Falconer Madan, Appendix B (1897)",
-      "match_status": "pending"
-    },
-    {
-      "id": "m111",
-      "order": 111,
-      "scripture": "Acts 2:37-38",
-      "title": "Untitled sermon (Appendix A reference)",
-      "refs": [],
-      "date": "unknown",
       "source_appendix": "Falconer Madan, Appendix B (1897)",
       "match_status": "pending"
     },

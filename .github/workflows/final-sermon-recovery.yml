@@ -35,7 +35,7 @@ jobs:
           python tools/test_sermon_search.py
           python tools/test_liddon.py
           python tools/final_repository_sermon_audit.py
-          python -c "import json; e={x['id']:x for x in json.load(open('site/sermons/catalogue.json'))['entries']}; assert e['m198']['status']=='available'; assert sum(x['status']!='available' for x in e.values())==6"
+          python -c "import json; e={x['id']:x for x in json.load(open('site/sermons/catalogue.json'))['entries']}; assert e['m198']['status']=='available'; assert len(e)==195; assert {k for k,x in e.items() if x['status']!='available'}=={'m039','m083','m084'}"
       - name: Save complete audit report in repository
         run: |
           git config user.name "Pusey Corpus"
