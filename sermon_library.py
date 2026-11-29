@@ -5,6 +5,7 @@ Never edits original OCR; uncertain boundaries remain unlinked.
 import re, json, html, unicodedata, difflib, shutil
 from pathlib import Path
 from sermon_verified_university import explicit_university_spans
+from sermon_verified_occasional import explicit_occasional_spans
 
 VOLUMES = {
  'PS1':('1848-parochial-sermons-vol-i-advent-to-whitsuntide','Parochial Sermons I',1848),
@@ -272,12 +273,15 @@ def find_entries(root):
  data=json.loads((root/'data'/'sermons'/'madan_catalogue.json').read_text('utf8'))
  src=load_sources(root)
  pinned=explicit_university_spans(src)
+ pinned.update(explicit_occasional_spans(src))
  rows=[]
  for e in data['entries']:
   row=dict(e)
   if e['id'] in pinned:
    # A reviewed source boundary takes precedence over fuzzy TOC matching.
    row.update(pinned[e['id']]);row['status']='candidate'
+  elif 'OPS' in e['refs'] and e['id']=='m035':
+   row.update(status='missing',reason='The 1865 OCR ends at the Grove Church title page; complete text pending')
   else:
    match=locate(e,src)
    if match:row.update(match);row['status']='candidate'
@@ -346,6 +350,8 @@ def write_site(root,site):
   h+='<main class="wrap" style="max-width:850px"><p><a href="index.html">← Sermon catalogue</a></p>'
   h+='<h1>'+escape(e['title'])+'</h1><p class="notice">'+escape(e['scripture'])+' · '+escape(e['date_info']['label'])+' · '+escape(e['source_title'])+'</p>'
   h+='<p class="notice">'+escape(e['date_info']['precision'])+' · '+escape(e.get('word_count'))+' words · OCR text not yet fully proofread</p>'
+  if e.get('source_url'):
+   h+='<p><a href="'+escape(e['source_url'])+'">Original transcription source</a></p>'
   h+='<p><a href="../works/'+escape(e['slug'])+'/0001.html">Read the complete original volume</a></p>'
   h+='<label for="searchin">Find within this sermon</label> <input id="searchin" type="search" placeholder="Search this sermon" style="padding:8px"><span id="hits" class="notice"></span>'
   h+='<article id="sermon-text" class="ocr" data-pagefind-body style="font:18px/1.8 Georgia,serif">'+text+'</article><p><a href="index.html">← Sermon catalogue</a></p></main>'

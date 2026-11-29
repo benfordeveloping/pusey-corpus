@@ -1,10 +1,10 @@
 {
   "id": "1865-parochial-sermons-preached-and-printed-on-various-occasi",
   "year": 1865,
-  "title": "Parochial Sermons Preached and Printed on Various Occasions",
+  "title": "Occasional Parochial Sermons",
   "category": "Sermons",
   "contribution": "authored",
-  "notes": "",
+  "notes": "Collected 1865 edition (thirteen sermons; supplied Internet Archive OCR has the text of I–XII and the title page only of XIII).",
   "indexing_scope": "full_original_work",
   "archive_id": "bwb_C0-AMM-630",
   "status": "downloaded",
@@ -13,7 +13,7 @@
   "scan_url": "https://archive.org/details/bwb_C0-AMM-630",
   "text_url": "https://archive.org/download/bwb_C0-AMM-630/bwb_C0-AMM-630_djvu.txt",
   "downloaded_utc": "2026-11-13T20:23:42.223774+00:00",
-  "source_title": "PAROCHIAL SERMONS ",
+  "source_title": "Parochial Sermons Preached and Printed on Various Occasions, Now Collected into One Volume",
   "source_creator": "REV. E. B. PUSEY, D. D.",
   "source_date": "1865",
   "source_score": "verified-seed",
@@ -22,5 +22,81 @@
   "word_count": 99276,
   "qc": "100,188 words; 0 page placeholders",
   "authorship_review_needed": false,
-  "volume_review_needed": false
+  "volume_review_needed": false,
+  "extraction_boundaries": [
+    {
+      "id": "m032",
+      "number": 1,
+      "start": "THE\n\n\nDap of Judgment.",
+      "end_before": "CHRIST, THE SOURCE AND RULE OF\nCHRISTIAN LOVE."
+    },
+    {
+      "id": "m101",
+      "number": 2,
+      "start": "CHRIST, THE SOURCE AND RULE OF\nCHRISTIAN LOVE.",
+      "end_before": "THE PREACHING OF THE GOSPEL\nA PREPARATION FOR OUR LORD S COMING."
+    },
+    {
+      "id": "m060",
+      "number": 3,
+      "start": "THE PREACHING OF THE GOSPEL\nA PREPARATION FOR OUR LORD S COMING.",
+      "end_before": "GOD IS LOVE.\n\n\nWHOSO RECEIVETH ONE SUCH LITTLE CHILD"
+    },
+    {
+      "id": "m187",
+      "number": 4,
+      "start": "GOD IS LOVE.\n\n\nWHOSO RECEIVETH ONE SUCH LITTLE CHILD",
+      "end_before": "S. MATT. xviii. 5."
+    },
+    {
+      "id": "m053",
+      "number": 5,
+      "start": "S. MATT. xviii. 5.",
+      "end_before": "CHASTISEMENTS NEGLECTED, FORERUNNERS OF\nGREATER,"
+    },
+    {
+      "id": "m033",
+      "number": 6,
+      "start": "CHASTISEMENTS NEGLECTED, FORERUNNERS OF\nGREATER,",
+      "end_before": "THE BLASPHEMY AGAINST THE HOLY GHOST.\n\n\nA SERMON"
+    },
+    {
+      "id": "m048",
+      "number": 7,
+      "start": "THE BLASPHEMY AGAINST THE HOLY GHOST.\n\n\nA SERMON",
+      "end_before": "DO ALL TO THE LORD JESUS.\n\n\nA SERMON.\n\n\nBY THE"
+    },
+    {
+      "id": "m165",
+      "number": 8,
+      "start": "DO ALL TO THE LORD JESUS.\n\n\nA SERMON.\n\n\nBY THE",
+      "end_before": "THE DANGER OF RICHES:\n\n\nSEEK GOD FIRST"
+    },
+    {
+      "id": "m085",
+      "number": 9,
+      "start": "THE DANGER OF RICHES:\n\n\nSEEK GOD FIRST",
+      "end_before": "SERMON П.\n\n\nSEEK GOD FIRST"
+    },
+    {
+      "id": "m046",
+      "number": 10,
+      "start": "SERMON П.\n\n\nSEEK GOD FIRST",
+      "end_before": "THE CHURCH\n\n\nTHE CONVERTER OF THE HEATHEN."
+    },
+    {
+      "id": "m016",
+      "number": 11,
+      "start": "THE CHURCH\n\n\nTHE CONVERTER OF THE HEATHEN.",
+      "end_before": "Ерн. iv. 12—14."
+    },
+    {
+      "id": "m152",
+      "number": 12,
+      "start": "Ерн. iv. 12—14.",
+      "end_before": "1 Taken from a Prayer in the Service for the Ordering of Priests."
+    }
+  ],
+  "ocr_coverage": "Sermons I–XII complete in supplied OCR; XIII title page only.",
+  "owner_supplied_ocr_url": "https://archive.org/stream/bwb_C0-AMM-630/bwb_C0-AMM-630_djvu.txt"
 }
