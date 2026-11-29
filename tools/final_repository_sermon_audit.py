@@ -16,7 +16,7 @@ for ids in HEADINGS.values():
         assert by_id[eid]["status"]=="available", (eid,by_id[eid])
 assert len(data)==198
 remaining=[e for e in data if e["status"]!="available"]
-assert len(remaining)<=7, remaining
+assert len(remaining)<=6, remaining
 print("REMAINING:",json.dumps([(e["id"],e["title"],e["scripture"],e["refs"]) for e in remaining],ensure_ascii=False))
 # Require a distinct title or biblical text, not merely a common word.
 PATTERNS={

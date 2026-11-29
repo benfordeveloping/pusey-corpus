@@ -18,11 +18,12 @@ VOLUMES = {
  'US2':('1872-university-sermons-vol-ii-sermons-1859-1872','University Sermons II',1872),
  'US3':('1880-university-sermons-vol-iii-ten-sermons','University Sermons III',1880),
  'OPS':('1865-parochial-sermons-preached-and-printed-on-various-occasi','Occasional Parochial Sermons',1865),
- 'SSL':('1845-a-course-of-sermons-on-solemn-subjects-chiefly-bearing-o','St Saviour’s, Leeds',1845)
+ 'SSL':('1845-a-course-of-sermons-on-solemn-subjects-chiefly-bearing-o','St Saviour’s, Leeds',1845),
+ 'EA':('1868-eleven-addresses-during-a-retreat-of-the-companions-of-t','Eleven Addresses during a Retreat',1868)
 }
 RANGES={'PS1':(None,1848),'PS2':(None,1853),'PS3':(None,1838),'PC':(None,1882),
         'LS':(1858,1874),'US1':(1837,1859),'US2':(1859,1872),
-        'US3':(1864,1880),'OPS':(1832,1865),'SSL':(1845,1845)}
+        'US3':(1864,1880),'OPS':(1832,1865),'SSL':(1845,1845),'EA':(None,1868)}
 HEAD=re.compile(r'(?im)^[ \t]*S(?:ERMON|EKMON|EEMON|EEMOST)[ \t]+([IVXLCDM]{1,9})\s*[,.]?[ \t]*$',re.M)
 BAD_START=re.compile(r'(?i)^(?:preached|sermon|first|second|third|fourth|fifth|feast|sunday|christmas|lent|advent|whitsun|st\.|s\.|1 |2 |ps\.|psalm|heb\.|rom\.|isa\.|gal\.|john|matt|luke|acts|rev\.|page|act sermon)')
 ROM={'I':1,'V':5,'X':10,'L':50,'C':100,'D':500,'M':1000}
@@ -276,6 +277,18 @@ def find_entries(root):
  pinned=explicit_university_spans(src)
  pinned.update(explicit_occasional_spans(src))
  pinned.update(explicit_parochial_spans(src))
+ # Exact title and boundaries verified against Address VII of Eleven Addresses.
+ ea=src.get('EA',{})
+ t=ea.get('t','')
+ if t:
+  a='ADDRESS VII.\n\n\nThe love of God the Holy Ghost for individual souls.'
+  b='ADDEESS VIII.\n\n\nHorribleness of sin.'
+  assert t.count(a)==t.count(b)==1
+  start,end=t.index(a),t.index(b)
+  assert 15000<end-start<25000
+  pinned['m198']=dict(code='EA',slug=ea['slug'],source_title=ea['label'],
+   source_year=1868,start=start,pinned_end=end,match_score=1.0,
+   method='Exact title and verified Address VII boundaries')
  rows=[]
  for e in data['entries']:
   row=dict(e)
