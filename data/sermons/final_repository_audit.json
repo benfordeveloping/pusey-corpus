@@ -1,0 +1,654 @@
+{
+  "files_scanned": 196,
+  "remaining": [
+    {
+      "id": "m023",
+      "title": "Sermon not titled in Appendix B",
+      "scripture": "Song 2:10",
+      "total_hits": 0,
+      "hits": []
+    },
+    {
+      "id": "m039",
+      "title": "Hell",
+      "scripture": "Matt 3:10",
+      "total_hits": 3,
+      "hits": [
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4826602,
+          "pattern": "(?:matt(?:hew)?\\.?|s\\.\\s+matt)\\s*(?:iii|3)[.,\\s+:]+10\\b",
+          "heading_context": false,
+          "context": " xxiv. 44. \n10 Ps. cxxXx. 3. \n\n\nJo. ii. 11, wo: 1; Jer. x. 10, “ The natwns \nshalt not ablde (373:) His tndignation.” Vulg. has, \n\n\n29 Schmieder. \n\n\n487 \ng : Before \nhe appeareth ? for fhe is , HRIST \nlike a refiner’s fire, and __ ir. 397. \n& See Is. 4. 4. \n\n\nlike fullers’ soap: Matt. 3. 10, 11, \n12. \n\n\nMalachi seems to blend, as Joel, the first \nand second coming of our Lord. The first \nComing too was a time of sifting and sever- \nance, according as those, to whom He came, \ndid or did not receive Him. The severance \nwas not final, because there was yet space for \nrepentance; but it was real, an earnest of \nthe final judgment. 1 For judgment, our \nLord says, I am come into this worl"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-ii.txt",
+          "offset": 2592247,
+          "pattern": "(?:matt(?:hew)?\\.?|s\\.\\s+matt)\\s*(?:iii|3)[.,\\s+:]+10\\b",
+          "heading_context": false,
+          "context": " xxiv. 44. \n10 Ps. cxxXx. 3. \n\n\nJo. ii. 11, wo: 1; Jer. x. 10, “ The natwns \nshalt not ablde (373:) His tndignation.” Vulg. has, \n\n\n29 Schmieder. \n\n\n487 \ng : Before \nhe appeareth ? for fhe is , HRIST \nlike a refiner’s fire, and __ ir. 397. \n& See Is. 4. 4. \n\n\nlike fullers’ soap: Matt. 3. 10, 11, \n12. \n\n\nMalachi seems to blend, as Joel, the first \nand second coming of our Lord. The first \nComing too was a time of sifting and sever- \nance, according as those, to whom He came, \ndid or did not receive Him. The severance \nwas not final, because there was yet space for \nrepentance; but it was real, an earnest of \nthe final judgment. 1 For judgment, our \nLord says, I am come into this worl"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4826602,
+          "pattern": "(?:matt(?:hew)?\\.?|s\\.\\s+matt)\\s*(?:iii|3)[.,\\s+:]+10\\b",
+          "heading_context": false,
+          "context": " xxiv. 44. \n10 Ps. cxxXx. 3. \n\n\nJo. ii. 11, wo: 1; Jer. x. 10, “ The natwns \nshalt not ablde (373:) His tndignation.” Vulg. has, \n\n\n29 Schmieder. \n\n\n487 \ng : Before \nhe appeareth ? for fhe is , HRIST \nlike a refiner’s fire, and __ ir. 397. \n& See Is. 4. 4. \n\n\nlike fullers’ soap: Matt. 3. 10, 11, \n12. \n\n\nMalachi seems to blend, as Joel, the first \nand second coming of our Lord. The first \nComing too was a time of sifting and sever- \nance, according as those, to whom He came, \ndid or did not receive Him. The severance \nwas not final, because there was yet space for \nrepentance; but it was real, an earnest of \nthe final judgment. 1 For judgment, our \nLord says, I am come into this worl"
+        }
+      ]
+    },
+    {
+      "id": "m083",
+      "title": "The Searching of the Heart",
+      "scripture": "Luke 18:11",
+      "total_hits": 17,
+      "hits": [
+        {
+          "path": "data/clean/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 3676,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": true,
+          "context": "be full of light. But if thine\neye be evil, thy whole body shall be full of darkness. If\ntherefore the light which is in thee be darkness, how great\nis that darkness !\" . . . pp. 128 — 153\n\nSERMON VIIL\nOUR PHARISAISM.\n\nPREACHED AT S. PAUI/S KNIGHTSBRIDGE. ASHWEDNESDAY, 1868.\n\nS. LUKE xviii. 11.\n\n\" The Pharisee stood and prayed thus with himself, God I\nthank Thee that I am not as other men are.\" pp. 154 — 175\n\nSERMON IX.\n\nPERSONAL RESPONSIBILITY OF MAN, AS TO HIS USE\nOF TIME.\n\nPREACHED AT S. MARY'S, OXFORD. LENT, 1868.\n\nS. JOHN ix. 4.\n\n\" I must work the works of Him That sent Me, while it is day.\nThe night cometh when no man can work.\" pp. 176 — 193\n\n\nVlll CONTENTS.\n\nSERMON X.\nTHE PRODI"
+        },
+        {
+          "path": "data/clean/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 3699,
+          "pattern": "pharisee\\s+stood\\s+and\\s+prayed\\s+thus\\s+with\\s+himself",
+          "heading_context": true,
+          "context": "f thine\neye be evil, thy whole body shall be full of darkness. If\ntherefore the light which is in thee be darkness, how great\nis that darkness !\" . . . pp. 128 — 153\n\nSERMON VIIL\nOUR PHARISAISM.\n\nPREACHED AT S. PAUI/S KNIGHTSBRIDGE. ASHWEDNESDAY, 1868.\n\nS. LUKE xviii. 11.\n\n\" The Pharisee stood and prayed thus with himself, God I\nthank Thee that I am not as other men are.\" pp. 154 — 175\n\nSERMON IX.\n\nPERSONAL RESPONSIBILITY OF MAN, AS TO HIS USE\nOF TIME.\n\nPREACHED AT S. MARY'S, OXFORD. LENT, 1868.\n\nS. JOHN ix. 4.\n\n\" I must work the works of Him That sent Me, while it is day.\nThe night cometh when no man can work.\" pp. 176 — 193\n\n\nVlll CONTENTS.\n\nSERMON X.\nTHE PRODIGAL SON.\n\nPREACHED AT CHRIST CHURCH, AT A COLLEGE SE"
+        },
+        {
+          "path": "data/raw/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 4464,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": true,
+          "context": " whole  body  shall  be  full  of  darkness.  If \ntherefore  the  light  which  is  in  thee  be  darkness,  how  great \nis  that  darkness !\"  .  .  .  pp.  128 — 153 \n\nSERMON  VIIL \nOUR  PHARISAISM. \n\nPREACHED    AT   S.  PAUI/S    KNIGHTSBRIDGE.     ASHWEDNESDAY,  1868. \n\nS.  LUKE  xviii.  11. \n\n\"  The  Pharisee  stood  and  prayed  thus  with  himself,  God  I \nthank  Thee  that  I  am  not  as  other  men  are.\"  pp.  154 — 175 \n\nSERMON  IX. \n\nPERSONAL  RESPONSIBILITY  OF  MAN,  AS  TO  HIS  USE \nOF  TIME. \n\nPREACHED   AT   S.  MARY'S,   OXFORD.     LENT,    1868. \n\nS.  JOHN  ix.  4. \n\n\"  I  must  work  the  works  of  Him  That  sent  Me,  while  it  is  day. \nThe  night  cometh  w"
+        },
+        {
+          "path": "data/raw/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 4492,
+          "pattern": "pharisee\\s+stood\\s+and\\s+prayed\\s+thus\\s+with\\s+himself",
+          "heading_context": true,
+          "context": "l  of  darkness.  If \ntherefore  the  light  which  is  in  thee  be  darkness,  how  great \nis  that  darkness !\"  .  .  .  pp.  128 — 153 \n\nSERMON  VIIL \nOUR  PHARISAISM. \n\nPREACHED    AT   S.  PAUI/S    KNIGHTSBRIDGE.     ASHWEDNESDAY,  1868. \n\nS.  LUKE  xviii.  11. \n\n\"  The  Pharisee  stood  and  prayed  thus  with  himself,  God  I \nthank  Thee  that  I  am  not  as  other  men  are.\"  pp.  154 — 175 \n\nSERMON  IX. \n\nPERSONAL  RESPONSIBILITY  OF  MAN,  AS  TO  HIS  USE \nOF  TIME. \n\nPREACHED   AT   S.  MARY'S,   OXFORD.     LENT,    1868. \n\nS.  JOHN  ix.  4. \n\n\"  I  must  work  the  works  of  Him  That  sent  Me,  while  it  is  day. \nThe  night  cometh  when  no  man  can  work.\"  pp.  176 — 193 \n\n\nVlll  CONTENTS. "
+        },
+        {
+          "path": "data/clean/1845-a-course-of-sermons-on-solemn-subjects-chiefly-bearing-o.txt",
+          "offset": 331948,
+          "pattern": "search(?:ing)?\\s+of\\s+the\\s+heart",
+          "heading_context": false,
+          "context": "s. It too\nmust be His gift; as, when it is given, it is the key to all\nHis other gifts, and the treasuries of His love. Yet this too\nHe will bestow upon us, in degrees, as we use faithfully His\nsecret drawings to look up to Him.\nBut, first, in order of time, will perhaps be that searching\nof the heart, whereof I have so often spoken, both in order to\ngain a clean heart, by pouring out our whole selves in penitent\nconfession to God, and also to know more clearly, what are our\nchief enemies. And these, indeed, we cannot expect to know all\nat once, as neither can we all our past sins. The eye must be\ncleansed, in order fully to behold sin, as well as to see God.\nSubtler and spiritual sins we shal"
+        },
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 1558670,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "ive Thee \nthanks? That is the sorrow of this world™, \nwhich worketh death, wherewith the Apostle \nwould not have him sorrow who had sinned \nwith his father’s wife; the sorrow whereby \nthe wretched Judas too perished, who, swal- \nlowed up with overmuch sorrow '*, joined mur- \n9S. Luke xviii. 11, 12. 102 Chr. vi. 36. \nN Job xxv. 5. 12 Gal. iii. 22, Rom. xi. 32. \n\n\n138. Matt. xii. 36. 14 Job i. 5. 15] Cor. iv. 8. \n16 Ps, vi, 5, 172 Cor, vii, 10. 18 Jb. ii, 7, \n\n\nCHAPTER V. \n\n\nbear met him; or went \ninto the house, and leaned \nhis hand on the wall, and \na serpent bit him. \n\n20 Shall not the day of \nthe Lorp be darkness, and \nnot light? even very dark, \nand no brightness in it? \n\n\n299 \n\n\nBe"
+        },
+        {
+          "path": "data/clean/1864-daniel-the-prophet-nine-lectures.txt",
+          "offset": 1587644,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "ch religious ideas had penetrated out of India into the neighbouring countries to the West.\" Nay, a\nlearned Jewish rationalist held that apart from thatwhich\nis the point at issue, whether the minute prophecies in the\nbook were of God or were forgeries after the event, \"7of\n\n4 S.Lukexviii. 11. *\n\n5 \" Almsgiving too, [i. e. to the good, not to sinners,] is a pious duty of the\nParsees: contrariwise, all self-affliction and fastingis forbidden, in strict contrast\ntotheusagesofthesurroundingpopulations, Indians, Mendaeans, Harranians,&c.\nThis antagonism to self-affliction is very intelligible from the whole Parsee view\nof nature, according to which it could be as little meritorious to aff"
+        },
+        {
+          "path": "data/clean/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 255047,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "'s irradiating satisfying brightness.\n\"* Wouldest thou see that light? Cleanse the eye\nwhereby it is seen: ' Blessed are the pure in heart,\nfor they shall see God.' \"\n\n* 1 S. Pet. ii. 9. • 1 Thess. v. 5.\n\n4 S. Aug. in Ps. 26. En. 2. n. 15.\n\n\nSEKMON VIIIa.\n\n\nOUR PHARISAISM.\n\n\nST. LUKE xviii. 11.\n\nThe Pharisee stood and prayed thus with himself, God\nI thank Thee that lam not as other men are.\n\nTHERE is, perhaps, scarce a character in Holy Scripture which men more detest, than this Pharisee. I\nsuppose, much on the principle that we loathe the\nape, because he is so hideous a likeness of ourselves.\nFor if we detested or despised him, as being in any\nway our inferior, as having unamiableness"
+        },
+        {
+          "path": "data/clean/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 255068,
+          "pattern": "pharisee\\s+stood\\s+and\\s+prayed\\s+thus\\s+with\\s+himself",
+          "heading_context": false,
+          "context": "ying brightness.\n\"* Wouldest thou see that light? Cleanse the eye\nwhereby it is seen: ' Blessed are the pure in heart,\nfor they shall see God.' \"\n\n* 1 S. Pet. ii. 9. • 1 Thess. v. 5.\n\n4 S. Aug. in Ps. 26. En. 2. n. 15.\n\n\nSEKMON VIIIa.\n\n\nOUR PHARISAISM.\n\n\nST. LUKE xviii. 11.\n\nThe Pharisee stood and prayed thus with himself, God\nI thank Thee that lam not as other men are.\n\nTHERE is, perhaps, scarce a character in Holy Scripture which men more detest, than this Pharisee. I\nsuppose, much on the principle that we loathe the\nape, because he is so hideous a likeness of ourselves.\nFor if we detested or despised him, as being in any\nway our inferior, as having unamiablenesses, which\nwe have not, we should have arrived at o"
+        },
+        {
+          "path": "data/clean/1882-parochial-and-cathedral-sermons.txt",
+          "offset": 157168,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": " they do not own this\nto themselves. They are outwardly decent, it may\nbe; perhaps they are thought well of; they allow\nthemselves in no flagrant disgraceful sins; they\n\" a thank God that they are not as other men are, extortioners, unjust, adulterers, or even as this pub-\n\na S. Lukexviii. 11.\n\n\n02 LuJcewarmness.\n\nlican.\" They go to Church, if it costs them nothing,\nas the Pharisee went to the temple. They do not\naim at great holiness, height of perfection, close\nnearness to God. But they are free from open irregularities ; they say their prayers in a way ; they\nare respectful to Almighty God. Their own conscience accuses them not ; the grievous sins of others\nfrom which they are free"
+        },
+        {
+          "path": "data/raw/1845-a-course-of-sermons-on-solemn-subjects-chiefly-bearing-o.txt",
+          "offset": 342078,
+          "pattern": "search(?:ing)?\\s+of\\s+the\\s+heart",
+          "heading_context": false,
+          "context": "o\n  must be His gift; as, when it is given, it is the key to all\n  His other gifts, and the treasuries of His love. Yet this too\n  He will bestow upon us, in degrees, as we use faithfully His\n  secret drawings to look up to Him.\nBut, first, in order of time, will perhaps be that searching\n  of the heart, whereof I have so often spoken, both in order to\n  gain a clean heart, by pouring out our whole selves in penitent\n  confession to God, and also to know more clearly, what are our\n  chief enemies. And these, indeed, we cannot expect to know all\n  at once, as neither can we all our past sins. The eye must be\n  cleansed, in order fully to behold sin, as well as to see God.\n  Subtler and spiritual "
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-i.txt",
+          "offset": 1558494,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "ive Thee \nthanks? That is the sorrow of this world™, \nwhich worketh death, wherewith the Apostle \nwould not have him sorrow who had sinned \nwith his father’s wife; the sorrow whereby \nthe wretched Judas too perished, who, swal- \nlowed up with overmuch sorrow '*, joined mur- \n9S. Luke xviii. 11, 12. 102 Chr. vi. 36. \nN Job xxv. 5. 12 Gal. iii. 22, Rom. xi. 32. \n\n\n138. Matt. xii. 36. 14 Job i. 5. 15] Cor. iv. 8. \n16 Ps, vi, 5, 172 Cor, vii, 10. 18 Jb. ii, 7, \n\n\nCHAPTER V. \n\n\nbear met him; or went \ninto the house, and leaned \nhis hand on the wall, and \na serpent bit him. \n\n20 Shall not the day of \nthe Lorp be darkness, and \nnot light? even very dark, \nand no brightness in it? \n\n\n299 \n\n\nBe"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 1558670,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "ive Thee \nthanks? That is the sorrow of this world™, \nwhich worketh death, wherewith the Apostle \nwould not have him sorrow who had sinned \nwith his father’s wife; the sorrow whereby \nthe wretched Judas too perished, who, swal- \nlowed up with overmuch sorrow '*, joined mur- \n9S. Luke xviii. 11, 12. 102 Chr. vi. 36. \nN Job xxv. 5. 12 Gal. iii. 22, Rom. xi. 32. \n\n\n138. Matt. xii. 36. 14 Job i. 5. 15] Cor. iv. 8. \n16 Ps, vi, 5, 172 Cor, vii, 10. 18 Jb. ii, 7, \n\n\nCHAPTER V. \n\n\nbear met him; or went \ninto the house, and leaned \nhis hand on the wall, and \na serpent bit him. \n\n20 Shall not the day of \nthe Lorp be darkness, and \nnot light? even very dark, \nand no brightness in it? \n\n\n299 \n\n\nBe"
+        },
+        {
+          "path": "data/raw/1864-daniel-the-prophet-nine-lectures.txt",
+          "offset": 1885421,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "- \ndia into  the  neighbouring  countries  to  the  West.\"  Nay,  a \nlearned  Jewish  rationalist  held  that  apart  from  thatwhich \nis  the  point  at  issue,  whether  the  minute  prophecies  in  the \nbook  were  of  God  or  were  forgeries  after  the  event,  \"7of \n\n4  S.Lukexviii.  11.  * \n\n5  \"  Almsgiving  too,  [i.  e.  to  the  good,  not  to  sinners,]  is  a  pious  duty  of  the \nParsees:  contrariwise,  all  self-affliction  and  fastingis forbidden, in  strict  contrast \ntotheusagesofthesurroundingpopulations,  Indians,  Mendaeans,  Harranians,&c. \nThis  antagonism  to  self-affliction  is  very  intelligible  from  the  whole  Parsee  view \nof  nature,  according  to"
+        },
+        {
+          "path": "data/raw/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 303788,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "thou  see  that  light?  Cleanse  the  eye \nwhereby  it  is  seen:  ' Blessed  are  the  pure  in  heart, \nfor  they  shall  see  God.'  \" \n\n*  1  S.  Pet.  ii.  9.  •  1  Thess.  v.  5. \n\n4  S.  Aug.  in  Ps.  26.  En.  2.  n.  15. \n\n\nSEKMON   VIIIa. \n\n\nOUR  PHARISAISM. \n\n\nST.  LUKE  xviii.  11. \n\nThe  Pharisee  stood  and  prayed  thus  with  himself,  God \nI  thank  Thee  that  lam  not  as  other  men  are. \n\nTHERE  is,  perhaps,  scarce  a  character  in  Holy  Scrip- \nture which  men  more  detest,  than  this  Pharisee.  I \nsuppose,  much  on  the  principle  that  we  loathe  the \nape,  because  he  is  so  hideous  a  likeness  of  ourselves. \nFor  if  we  detested  or  despised"
+        },
+        {
+          "path": "data/raw/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 303813,
+          "pattern": "pharisee\\s+stood\\s+and\\s+prayed\\s+thus\\s+with\\s+himself",
+          "heading_context": false,
+          "context": "Cleanse  the  eye \nwhereby  it  is  seen:  ' Blessed  are  the  pure  in  heart, \nfor  they  shall  see  God.'  \" \n\n*  1  S.  Pet.  ii.  9.  •  1  Thess.  v.  5. \n\n4  S.  Aug.  in  Ps.  26.  En.  2.  n.  15. \n\n\nSEKMON   VIIIa. \n\n\nOUR  PHARISAISM. \n\n\nST.  LUKE  xviii.  11. \n\nThe  Pharisee  stood  and  prayed  thus  with  himself,  God \nI  thank  Thee  that  lam  not  as  other  men  are. \n\nTHERE  is,  perhaps,  scarce  a  character  in  Holy  Scrip- \nture which  men  more  detest,  than  this  Pharisee.  I \nsuppose,  much  on  the  principle  that  we  loathe  the \nape,  because  he  is  so  hideous  a  likeness  of  ourselves. \nFor  if  we  detested  or  despised  him,  as  being  in  any \nway  our  inferior,  as  havin"
+        },
+        {
+          "path": "data/raw/1882-parochial-and-cathedral-sermons.txt",
+          "offset": 187461,
+          "pattern": "(?:luke)\\s*(?:xviii|18)[.,\\s+:]+11\\b",
+          "heading_context": false,
+          "context": "e  outwardly  decent,  it  may \nbe;  perhaps  they  are  thought  well  of;  they  allow \nthemselves  in  no  flagrant  disgraceful  sins;  they \n\" a  thank  God  that  they  are  not  as  other  men  are,  ex- \ntortioners, unjust,  adulterers,  or  even  as  this  pub- \n\na  S.  Lukexviii.  11. \n\n\n02  LuJcewarmness. \n\nlican.\"  They  go  to  Church,  if  it  costs  them  nothing, \nas  the  Pharisee  went  to  the  temple.  They  do  not \naim  at  great  holiness,  height  of  perfection,  close \nnearness  to  God.  But  they  are  free  from  open  ir- \nregularities ;  they  say  their  prayers  in  a  way ;  they \nare  respectful  to  Almighty  God.  Their  own  con- \nscience accuses  "
+        }
+      ]
+    },
+    {
+      "id": "m084",
+      "title": "The Pharisee and the Publican",
+      "scripture": "Luke 18:14",
+      "total_hits": 0,
+      "hits": []
+    },
+    {
+      "id": "m100",
+      "title": "Untitled sermon (Appendix A reference)",
+      "scripture": "John 13:34",
+      "total_hits": 26,
+      "hits": [
+        {
+          "path": "data/clean/1853-parochial-sermons-vol-ii.txt",
+          "offset": 93974,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "made in the Image of God, redeemed by His\nBlood, sanctified by His Spirit, made by His Own\nHands, re-made by Him., and, though weak and\nwayward and rebellious against Himself, still the object of His Love ? How much more, when He Whom\nwe would love, gave them to us in charge ! ^^A new\ncommandment I give unto you, that ye love one\nanother ; as I have loved you, that ye also love one\nanother. By this shall all men know that ye are My\ndisciples, if ye have love one to another.\" He who\nloveth another for the sake of God, what loveth he\nin him but God ? Yea, love to God must overflow\nin love to man. If we love God more than ourselves,\nwe must deny self for love of our fellow-men whom\nHe loves. Had not Apostle"
+        },
+        {
+          "path": "data/clean/1853-parochial-sermons-vol-ii.txt",
+          "offset": 241082,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": " is by, in this very room?\"\nAnd so, as to any grudge to one another, Satan tells\nyou, You cannot help feeling so and so towards\nsuch an one. You would not do him any injury.\nYou would not wish him evil.\" To wish or to do\nevil would be greater evil. But call to thyself\nquickly, '^A new commandment I give unto you,\nthat ye love one another; as I have loved you,\nthat ye also love one another.\" Did our Lord love\nus, when we were good or when we were evil ? And\nso on, in other temptations.\n\nThirdly, our Lord teaches us, that there is an\norder in Satan's temptations; not the same order\nin all, as perhaps He meant to teach us, when He\nappointed that His temptations should be related in\na different order, by St."
+        },
+        {
+          "path": "data/clean/1853-parochial-sermons-vol-ii.txt",
+          "offset": 602442,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "rmations\nknow what love he has for the souls of the poor, how\nlike a father he speaks to their children, how out of\nthe love of Christ and with His love, he speaks to\ntheir souls. Ye surely will gladly help him in this.\n\nYet not he alone, but Christ asks you. Christ\nsays to you, A new commandment I give unto you\nthat ye love one another, as I have loved you, that\nye also love one another.\" How did He love us, my\nbrethren ? By emptying Himself of His glory, to\ntake our shame ; by laying aside His riches, to take\nour poverty ; by giving His soul to death, and bearing for us, in His Human nature, the weight of His\nFather's wrath. He bids you, as renewed men, to\nfulfil His new commandment ; He bids you, as H"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 1000,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "n ча\n\n\n/ & = 4\n\n\nCONTENTS.\n\n\nSermon I.\nTHE DAY OF JUDGMENT.\nPreached at St. Peter's, Brighton, 1839.\n\n\nThe day of the Lord is great and very terrible, who can abide\nit? Joel i. 11.\n\n\nSermon TI.\nCHRIST THE SOURCE AND RULE OF CHRISTIAN LOVE.\nPreached at St. Paul’s, Bristol, 1840.\n\nA new commandment I give unto you, That ye love one another ;\nas I have loved you, that ye also love one another. By this shall\nall men know that ye are My disciples, if ye have love one to another. St. John xiii. 34, 35.\n\n\nSermon TII.\n\n\nTHE PREACHING OF THE GOSPEL A PREPARATION FOR\nOUR LORD’S COMING.\n| Preached at St. Andrew’s Clifton, 1841.\nAnd this Gospel of the Kingdom shall be preached in all the\nworld for a witness unto all"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 1203,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "E SOURCE AND RULE OF CHRISTIAN LOVE.\nPreached at St. Paul’s, Bristol, 1840.\n\nA new commandment I give unto you, That ye love one another ;\nas I have loved you, that ye also love one another. By this shall\nall men know that ye are My disciples, if ye have love one to another. St. John xiii. 34, 35.\n\n\nSermon TII.\n\n\nTHE PREACHING OF THE GOSPEL A PREPARATION FOR\nOUR LORD’S COMING.\n| Preached at St. Andrew’s Clifton, 1841.\nAnd this Gospel of the Kingdom shall be preached in all the\nworld for a witness unto all nations; and then shall the End come.\nSt. Matt. xxiv. 14.\n\n\nе о hoe\n=> ١\n\n\nJF AD‏ سک\n\n\nvi CONTENTS.\n\n\nSermon IV.\nGOD IS LOVE.\nPreached at Holy Trinity, Ilfracombe, 1844.\n\n\nGod is lov"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 112453,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "hurch, we may hope that He will look upon us in it, and\n‘“ accept the work of our hands,” in itself worthless, for\n\n\nHis sake, Whose Body the Church is.\n\n\nFeast of the\nPresentation of Christ in the Temple,\n1841.\n\n\nA\n\n\nSERMON.\n\n\nCHRIST, THE SOURCE AND RULE OF CHRISTIAN LOVE.\n\n\n5. JOHN xiii. 34, 35.\n\n\nA new commandment I give unio you, That ye love one\nanother; as I have loved you, that ye also love one\nanother. By this shall all men know that ye are My\ndisciples, if ye have love one to another.\n\n\nTo-pay is the festival of the Apostle of love:\nthe ‘‘ beloved disciple” of Him Who was and is\nLove ; the Apostle who was, in an especial way, the\nbeloved of Him, Who ““ loved His own which wer"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 117878,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": " our love exceeds not the love of the Scribes\nand Pharisees, as we know we are not, unless our\nrighteousness exceed theirs ?\n\nOur Lord, in the text, decides this for us; He\n\nОИУ А к 16,\n\n\nР en\n\n\nOF CHRISTIAN LOVE. 25\n\n\ntells us, that it is a new command which He has\ngiven us, “© a new commandment I give unto you ;”\nthat it shall be the mark of His disciples, “ by this\nshall all men know that ye are My disciples, if ye\nhave love one to another.” It must, even from this,\nbe something above the love of the Old Testament ;\nelse had it not marked us out at once to be His\ndisciples, as distinct from the Jews among and with\nwhom the first Christians dwelt, and from whom\nour Lord was now separating His Apostles,"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 160297,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "aching\nwas as yet in a manner inaccessible to these who have their\nconverse in the law, when about toascend into heaven, layeth\nbeforehand as a sort of foundation and basis of all good, the\nlaw of love,—but love not according to the law but above the ,\nlaw; wherefore He saith, ‘ A new commandment I give\nunto you, that ye love one another.” But one may say, tell\nme how He called this a new Commandment, Who said by\nMoses, ‘ Thou shalt love the Lord thy God with all thy\nheart, and with all thy mind, and thy neighbour as thyself.’\nFor lo, having set before all others and placed first, as is\nfit, the love of God, He added, as near to it, that to each\nother, and conjoined with the love to God, that to each oth"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 161206,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": " of wisdom well knowing this, and teaching\nothers, saith, ‘he who loveth his brother, loveth God also.’\nHow then is it a new command through Christ, although\nthoroughly prescribed in the old law? But observe how\nit is guarded ; see what He added; for He was not content\nto say, ‘ A new commandment I give unto you, that ye\nlove one another ;’ but shewing the newness of this saying,\nand that the love He spake of bad in it somewhat far better\nthan that ancient love one to another, He added straightway,\n‘as I have loved you.’ In order then clearly to know the\nforce of what He said, we must enquire ‘how Christ loved\n\n\nNOTE. 55\n\n\nus?’ For then may we easily take account of the\nnewness and difference of the comm"
+        },
+        {
+          "path": "data/clean/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 164491,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "s. (lib. iii. Ep. 410.) <“ If thou\naskedst, is it not then said in the Old Testament, ‘ Thou\nshalt love thy neighbour as thyself?’ I would say, yea\ntruly did He Himself sanction this also, but afterwards,\nwhen Himself was manifested in the flesh, He.added\nsomewhat more, saying, ‘a new commandment I give\nunto you that ye love one another, as I have loved you.’\nFor the ‘ loving’ lieth in the Old Testament also, but the\n‘as I have loved you,’ He added, wherefore also He called\nit ° a new commandment.’ ”\n\nThe same interpretation, with reference to His dying\nfor us, is given by Theodorus Mops. and Ammonius,\n(in Corderius’ Catena in S. Joann.) by Theophylact and\nEuthymius. Maldonat. ad loc. refers also to Theo"
+        },
+        {
+          "path": "data/clean/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 669842,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "t which it brings.\n\nIf the world diminishes the coarseness of its\nsin, it rather increases its malignity, because its\nrefinement shews that it has the sin straight before\nits mind, and deliberately chooses it. The world\nhas left ofi*, of late, swearing coarsely, or writes\n\n\n° S. John xiii. 34.\nTim. ii. 9.\n\n\n° S. James iv. 11.\n9 S. Luke vi. 26.\n\n\n406\n\n\nThe vjorldj\n\n\ncoarse oaths with initials only ; but it has no scruple about profaning God's Holy Name ! It has\ndisused, I believe, open ribaldry, it delights in\nscarcely ambiguous words. It is too delicate for\nplain speaking even in Holy Scripture or in God's\nhouse; it devours books suggestive of all impurity. Or on the positive side, I "
+        },
+        {
+          "path": "data/clean/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 710760,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "ely to the snares of death ? If he call on\nthe name of Jesus, will he not forthwith breathe anew\n\n8 Acts iv. 10, 12. * Rev. xi. 15. u See in Serm. xxiii.\n\np. 456-459. v See the touching Acts of S. Afra j Ruinart Acta\nsincera mart. p. 501. w S. Luke xii. 49. x 2 Cor. v. 15.\n\ny S. John xiii. 34. z S. Bernard 1. c. n. 6. p. 1317.\n\n\nand His redeemed. 435\n\nin life ? In whom did ever hardness of heart, torpor\nof sloth, rancour of mind, languor of lukewarmness,\nstand before the face of that saving name ? In whom\ndid not the dried-up fountain of tears burst forth\nmore plenteously, flow more sweetly, when he called\non Jesus ? To whom, when shivering and trembling\nin perils, did not this name o"
+        },
+        {
+          "path": "data/clean/1882-parochial-and-cathedral-sermons.txt",
+          "offset": 341310,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "ever\nfind their end, never be nearer to their end, but with\nunending, unwearied search, to trace out His unending, unbounded, unwearied love. But although\nHis \"As I have loved you\" has no bounds in the\ncompass of His love, it does give us a rule as to\nthe mode of our love.\n\nP S. John xiii. 34.\n\n\n208 Christ9 s acts of love, the Christian9s model.\n\nOur love must be supernatural. Above nature is\nits source, for it flows from the Infinite Love of\nour Lord and God ; above nature in its might, because, if it be from Christ at all, it must be Divine\nnot human, not our poor, bare human love, but love\npoured out into our souls by His Holy Spirit Which\nHe hath given to us.\n\nOur love must be sel"
+        },
+        {
+          "path": "data/raw/1853-parochial-sermons-vol-ii.txt",
+          "offset": 112182,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": ",  sanctified  by  His  Spirit,  made  by  His  Own \nHands,  re-made  by  Him.,  and,  though  weak  and \nwayward  and  rebellious  against  Himself,  still  the  ob- \nject of  His  Love  ?  How  much  more,  when  He  Whom \nwe  would  love,  gave  them  to  us  in  charge  !  ^^A  new \ncommandment  I  give  unto  you,  that  ye  love  one \nanother  ;  as  I  have  loved  you,  that  ye  also  love  one \nanother.  By  this  shall  all  men  know  that  ye  are  My \ndisciples,  if  ye  have  love  one  to  another.\"  He  who \nloveth  another  for  the  sake  of  God,  what  loveth  he \nin  him  but  God  ?  Yea,  love  to  God  must  overflow \nin  love  to  man.  If  we  love  God  more  than  ourselves, \nwe  m"
+        },
+        {
+          "path": "data/raw/1853-parochial-sermons-vol-ii.txt",
+          "offset": 287401,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "grudge  to  one  another,  Satan  tells \nyou,  You  cannot  help  feeling  so  and  so  towards \nsuch  an  one.  You  would  not  do  him  any  injury. \nYou  would  not  wish  him  evil.\"  To  wish  or  to  do \nevil  would  be  greater  evil.  But  call  to  thyself \nquickly,  '^A  new  commandment  I  give  unto  you, \nthat  ye  love  one  another;  as  I  have  loved  you, \nthat  ye  also  love  one  another.\"  Did  our  Lord  love \nus,  when  we  were  good  or  when  we  were  evil  ?  And \nso  on,  in  other  temptations. \n\nThirdly,  our  Lord  teaches  us,  that  there  is  an \norder  in  Satan's  temptations;  not  the  same  order \nin  all,  as  perhaps  He  meant  to  teach  us,  when  He \nappointed  "
+        },
+        {
+          "path": "data/raw/1853-parochial-sermons-vol-ii.txt",
+          "offset": 717888,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "he  poor,  how \nlike  a  father  he  speaks  to  their  children,  how  out  of \nthe  love  of  Christ  and  with  His  love,  he  speaks  to \ntheir  souls.    Ye  surely  will  gladly  help  him  in  this. \n\nYet  not  he  alone,  but  Christ  asks  you.  Christ \nsays  to  you,  A  new  commandment  I  give  unto  you \nthat  ye  love  one  another,  as  I  have  loved  you,  that \nye  also  love  one  another.\"  How  did  He  love  us,  my \nbrethren  ?  By  emptying  Himself  of  His  glory,  to \ntake  our  shame ;  by  laying  aside  His  riches,  to  take \nour  poverty ;  by  giving  His  soul  to  death,  and  bear- \ning for  us,  in  His  Human  nature,  the  weight  of  His \nFather's  wrath.  He  bids  yo"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 1047,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": " = 4 \n\n\nCONTENTS. \n\n\nSermon I. \nTHE DAY OF JUDGMENT. \nPreached at St. Peter's, Brighton, 1839. \n\n\nThe day of the Lord is great and very terrible, who can abide \nit? Joel i. 11. \n\n\nSermon TI. \nCHRIST THE SOURCE AND RULE OF CHRISTIAN LOVE. \nPreached at St. Paul’s, Bristol, 1840. \n\nA new commandment I give unto you, That ye love one another ; \nas I have loved you, that ye also love one another. By this shall \nall men know that ye are My disciples, if ye have love one to ano- \nther. St. John xiii. 34, 35. \n\n\nSermon TII. \n\n\nTHE PREACHING OF THE GOSPEL A PREPARATION FOR \nOUR LORD’S COMING. \n| Preached at St. Andrew’s Clifton, 1841. \nAnd this Gospel of the Kingdom shall be preached in all the \nworld for a witne"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 1255,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "E AND RULE OF CHRISTIAN LOVE. \nPreached at St. Paul’s, Bristol, 1840. \n\nA new commandment I give unto you, That ye love one another ; \nas I have loved you, that ye also love one another. By this shall \nall men know that ye are My disciples, if ye have love one to ano- \nther. St. John xiii. 34, 35. \n\n\nSermon TII. \n\n\nTHE PREACHING OF THE GOSPEL A PREPARATION FOR \nOUR LORD’S COMING. \n| Preached at St. Andrew’s Clifton, 1841. \nAnd this Gospel of the Kingdom shall be preached in all the \nworld for a witness unto all nations; and then shall the End come. \nSt. Matt. xxiv. 14. \n\n\nе о hoe \n=> ١ \n\n\nJF AD‏ سک \n\n\nvi CONTENTS. \n\n\nSermon IV. \nGOD IS LOVE. \nPreached at Holy Trinity, Ilfracombe, 1844"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 115061,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": " may hope that He will look upon us in it, and \n‘“ accept the work of our hands,” in itself worthless, for \n\n\nHis sake, Whose Body the Church is. \n\n\nFeast of the \nPresentation of Christ in the Temple, \n1841. \n\n\nA \n\n\nSERMON. \n\n\nCHRIST, THE SOURCE AND RULE OF CHRISTIAN LOVE. \n\n\n5. JOHN xiii. 34, 35. \n\n\nA new commandment I give unio you, That ye love one \nanother; as I have loved you, that ye also love one \nanother. By this shall all men know that ye are My \ndisciples, if ye have love one to another. \n\n\nTo-pay is the festival of the Apostle of love: \nthe ‘‘ beloved disciple” of Him Who was and is \nLove ; the Apostle who was, in an especial way, the \nbeloved of Him, Who ““ loved His own w"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 120613,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "e exceeds not the love of the Scribes \nand Pharisees, as we know we are not, unless our \nrighteousness exceed theirs ? \n\nOur Lord, in the text, decides this for us; He \n\nОИУ А к 16, \n\n\nР en \n\n\nOF CHRISTIAN LOVE. 25 \n\n\ntells us, that it is a new command which He has \ngiven us, “© a new commandment I give unto you ;” \nthat it shall be the mark of His disciples, “ by this \nshall all men know that ye are My disciples, if ye \nhave love one to another.” It must, even from this, \nbe something above the love of the Old Testament ; \nelse had it not marked us out at once to be His \ndisciples, as distinct from the Jews among and with \nwhom the first Christians dwelt, and from whom \nour Lord was now separating His A"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 164019,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "g \nwas as yet in a manner inaccessible to these who have their \nconverse in the law, when about toascend into heaven, layeth \nbeforehand as a sort of foundation and basis of all good, the \nlaw of love,—but love not according to the law but above the , \nlaw; wherefore He saith, ‘ A new commandment I give \nunto you, that ye love one another.” But one may say, tell \nme how He called this a new Commandment, Who said by \nMoses, ‘ Thou shalt love the Lord thy God with all thy \nheart, and with all thy mind, and thy neighbour as thyself.’ \nFor lo, having set before all others and placed first, as is \nfit, the love of God, He added, as near to it, that to each \nother, and conjoined with the love to God, that to ea"
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 164944,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "isdom well knowing this, and teaching \nothers, saith, ‘he who loveth his brother, loveth God also.’ \nHow then is it a new command through Christ, although \nthoroughly prescribed in the old law? But observe how \nit is guarded ; see what He added; for He was not content \nto say, ‘ A new commandment I give unto you, that ye \nlove one another ;’ but shewing the newness of this saying, \nand that the love He spake of bad in it somewhat far better \nthan that ancient love one to another, He added straightway, \n‘as I have loved you.’ In order then clearly to know the \nforce of what He said, we must enquire ‘how Christ loved \n\n\nNOTE. 55 \n\n\nus?’ For then may we easily take account of the \nnewness and difference of "
+        },
+        {
+          "path": "data/raw/1865-parochial-sermons-preached-and-printed-on-various-occasi.txt",
+          "offset": 168293,
+          "pattern": "a\\s+new\\s+commandment\\s+i\\s+give\\s+unto\\s+you",
+          "heading_context": false,
+          "context": "ib. iii. Ep. 410.) <“ If thou \naskedst, is it not then said in the Old Testament, ‘ Thou \nshalt love thy neighbour as thyself?’ I would say, yea \ntruly did He Himself sanction this also, but afterwards, \nwhen Himself was manifested in the flesh, He.added \nsomewhat more, saying, ‘a new commandment I give \nunto you that ye love one another, as I have loved you.’ \nFor the ‘ loving’ lieth in the Old Testament also, but the \n‘as I have loved you,’ He added, wherefore also He called \nit ° a new commandment.’ ” \n\nThe same interpretation, with reference to His dying \nfor us, is given by Theodorus Mops. and Ammonius, \n(in Corderius’ Catena in S. Joann.) by Theophylact and \nEuthymius. Maldonat. ad loc. refers also "
+        },
+        {
+          "path": "data/raw/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 797662,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "es  the  coarseness  of  its \nsin,  it  rather  increases  its  malignity,  because  its \nrefinement  shews  that  it  has  the  sin  straight  before \nits  mind,  and  deliberately  chooses  it.  The  world \nhas  left  ofi*,  of  late,  swearing  coarsely,  or  writes \n\n\n°  S.  John  xiii.  34. \nTim.  ii.  9. \n\n\n°  S.  James  iv.  11. \n9  S.  Luke  vi.  26. \n\n\n406 \n\n\nThe  vjorldj \n\n\ncoarse  oaths  with  initials  only ;  but  it  has  no  scru- \nple about  profaning  God's  Holy  Name  !  It  has \ndisused,  I  believe,  open  ribaldry,  it  delights  in \nscarcely  ambiguous  words.  It  is  too  delicate  for \nplain  speaking  even  in  Holy  Scripture  or  in  God's \nhouse;  it  devou"
+        },
+        {
+          "path": "data/raw/1874-lenten-sermons-preached-chiefly-to-young-men.txt",
+          "offset": 847085,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": " of  Jesus,  will  he  not  forthwith  breathe  anew \n\n8  Acts  iv.  10,  12.  *  Rev.  xi.  15.  u  See  in  Serm.  xxiii. \n\np.  456-459.  v  See  the  touching  Acts  of  S.  Afra  j  Ruinart  Acta \nsincera  mart.  p.  501.  w  S.  Luke  xii.  49.  x  2  Cor.  v.  15. \n\ny  S.  John  xiii.  34.  z  S.  Bernard  1.  c.  n.  6.  p.  1317. \n\n\nand  His  redeemed.  435 \n\nin  life  ?  In  whom  did  ever  hardness  of  heart,  torpor \nof  sloth,  rancour  of  mind,  languor  of  lukewarmness, \nstand  before  the  face  of  that  saving  name  ?  In  whom \ndid  not  the  dried-up  fountain  of  tears  burst  forth \nmore  plenteously,  flow  more  sweetly,  when  he  called \non  Jesus  ?  To  "
+        },
+        {
+          "path": "data/raw/1882-parochial-and-cathedral-sermons.txt",
+          "offset": 407519,
+          "pattern": "john\\s*(?:xiii|13)[.,\\s+:]+34\\b",
+          "heading_context": false,
+          "context": "d,  but  with \nunending,  unwearied  search,  to  trace  out  His  un- \nending, unbounded,  unwearied  love.  But  although \nHis  \"As  I  have  loved  you\"  has  no  bounds  in  the \ncompass  of  His  love,  it  does  give  us  a  rule  as  to \nthe  mode  of  our  love. \n\nP  S.  John  xiii.  34. \n\n\n208    Christ9 s  acts  of  love,  the  Christian9s  model. \n\nOur  love  must  be  supernatural.  Above  nature  is \nits  source,  for  it  flows  from  the  Infinite  Love  of \nour  Lord  and  God ;  above  nature  in  its  might,  be- \ncause, if  it  be  from  Christ  at  all,  it  must  be  Divine \nnot  human,  not  our  poor,  bare  human  love,  but  love \npoured  out  into  our  souls  "
+        }
+      ]
+    },
+    {
+      "id": "m111",
+      "title": "Untitled sermon (Appendix A reference)",
+      "scripture": "Acts 2:37-38",
+      "total_hits": 28,
+      "hits": [
+        {
+          "path": "data/clean/1835-tracts-67-69-scriptural-views-of-holy-baptism.txt",
+          "offset": 140102,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "of\nthe Crucified, and so being prepared, literally as well as in spirit,\nto \" take up the cross and follow Him,\" but for its own benefits\nin and for itself. Let any one think what, according to his views\nof the Christian truth, would have been his answer to the\nmultitude, who, \" pricked in their hearts, asked Peter and the\nrest, Men and brethren, what shall we do ?\" I doubt that their\nanswer would not have been, \" Repent and he baptized every one\nof you, in the name of Jesus Christ, for the remission of sins,\nand ye shall receive the gift of the Holy Ghost.\" I cannot but\nthink that very many of us would have omitted all mention of\nbaptism, and insisted prominently on some other portion of the\n"
+        },
+        {
+          "path": "data/clean/1839-scriptural-views-of-holy-baptism-second-edition-enlarged.txt",
+          "offset": 500827,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "hip of the Crucified, and so being prepared, literally as well\nas in spirit, to \" take up the cross and follow Him,\" but for its own\nbenefits, in and for itself. Let any one think what, according to his\nviews of Christian truth, would have been his answer to the multitude, who, \"pricked in their hearts, asked Peter and the rest. Men\nand brethren, what shall we do?\" I doubt that their answer would\nnot have been, '^ Repentf and be baptized every one of you, in the\nName of Jesus Christ, for the remission of sins, and ye shall receive\nthe gift of the Holy Ghost.\" And thereupon follows immediately\nthat further exhortation, \"withf many other words did he testify and\n\n* Didymus on Acts viii. 36. ap. "
+        },
+        {
+          "path": "data/clean/1839-scriptural-views-of-holy-baptism-second-edition-enlarged.txt",
+          "offset": 840360,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "n with water, He ended with\nwater.\" Jerome, 1. c. See Liturgies, below.\n\nI \" After His Resurrection, He sendeth the Apostles to the nations, and commands them to baptize in the mystery of the Trinity.\" Jerome, ad loc.\n\nft Tertull. 1. c. Liturgies, below.\n\nij Cen. xxi. 16, 20. T[ Acts ii. 37- sqq.\n\n■** vv. 40, 47. ft Gen. xxi, 18, 20.\n\nit L c. p. 374.\n\n\n280\n\nhow much is said of \"wells\" in the history of the patriarchs ; that it\nwas by a well that the servant of Abraham found Rebecca, and \"the\nmarriage whence was to issue the line of Christ took its beginning\nand first covenant by water ;\"* that the well furnished the very sign\nby v/hich the servant grayed the Lord that he might recog"
+        },
+        {
+          "path": "data/clean/1841-the-articles-treated-on-in-tract-90-reconsidered.txt",
+          "offset": 235129,
+          "pattern": "repent,?\\s+and\\s+be\\s+baptiz(?:ed|ecl)\\s+every\\s+one\\s+of\\s+you",
+          "heading_context": false,
+          "context": "are prescribed as\naltogether necessary to salvation. Hereto belong passages\nwhich require repentance, as an antecedent condition,\nwithout which no one obtains forgiveness of sins from\nGod. Such occur every where in the New Testament ;\nto take then one or two only; Acts ii. 38. ‘ Repent, and\nbe baptized every one of you in the Name of Jesus Christ\nfor the remission of sins, and ye shall receive the gift of\nthe Holy Ghost;’ and Acts iv. 19. * Repent therefore,\n\n\n£ Harm. Apost. c. 2. §. 6, 7.\n\n\nArt. xii. xiii. — Works before and after Justification. 145\n\n\nand be converted, that your sins may be blotted out,\nwhen the times of refreshing shall come from the Presence\nof the Lord.’ In these places, any one must see th"
+        },
+        {
+          "path": "data/clean/1842-a-letter-to-the-archbishop-of-canterbury.txt",
+          "offset": 115488,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "d forbid) to the preaching of the Atonement,\nbut to a sadly irreverent way of preaching it, as\nthe means of conversion, which has been too common. Judgment to come, not the Atonement, is\nthe doctrine preached by the Apostles as the means\nof conversion ; and then, when men \" were pricked\nin their heart,\" \" remission of sins.\" Even the\nschool in question abstractedly acknowledged the\nprinciple, in that their Sermons were wont to consist of two parts ; the first, inculcating our lost\ncondition through nature, the second, salvation\nthrough the Blood of Christ. Even according to\nthem, the Atonement was not to be preached, until\npeople were supposed to be convinced of their\n\" lost and ruined conditi"
+        },
+        {
+          "path": "data/clean/1850-the-royal-supremacy-not-an-arbitrary-authority.txt",
+          "offset": 357821,
+          "pattern": "repent,?\\s+and\\s+be\\s+baptiz(?:ed|ecl)\\s+every\\s+one\\s+of\\s+you",
+          "heading_context": false,
+          "context": " the Nicene Creed are\nadmitted to relate to the Baptism of infants. They\nare \"baptized for the remission of sins,\" not as a\nfuture, but a present grace of God. The grace of\nthe Sacrament is given, to abide indeed in the\nfuture, but it is given at the time. When St. Peter\nsaid, \" Repent, and be baptized every one of you\nin the Name of Jesus Christ for the remission of\nsins \" (Acts ii.), it was not for a future, but a present\nremission of sins. When Ananias said to Paul, \" Be\nbaptized and wash away thy sins \" (Acts xxii.), the\nsins were blotted out then. In like way the Article,\n\" One Baptism for the remission of sins,\" declares\nthat \" through Baptism9 we obtain remission of sins,\"\nthen, not afterwards only. The "
+        },
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 580280,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "nd as the doves to their windows ? \n“The Hebrews,” says S. Jerome, “ refer this \nto the coming of the Christ, Who, they hope, \nwill come ; we shew that it hath taken place \nalready. For both from Egypt and Assyria, i.e. \n\n\n61 Kings xiv. 8. Tiv. 2. 8 Rev. v. 5. \n9 Heb. tv. 12. 10 Acts ii. 37. \n11 Poe. 12 Js. lx. 8. \n\n\n116 \nee eA a bab Ephraim compass- \ncir. 740. _ eth me about with lies, and \nych, 12. 1. the house of Israel with \n\n\ndeceit: but Judah yet \nruleth with God, and \n\n\nHOSEA. \n\n\nis faithful ||with the , ey “ \nsaints. cir. 740. \n\n\n|| Or, with the \n\n\nCHAPTER XII. \nmost holy. \n\n\n1 A reproof of Ephraim, Judah, \nand Jacob. 3 By former favors \n\n\nfrom East and West, from North and "
+        },
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4588390,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "ch “because” might without ambi- \nguity have been expressed (see Pusey’s Univ. \nSermons p. 142). There is then no excuse for the \nrenderings 4v6° Sy, LXX. or Aq. ody 6. Theod. has \nmpos we eis Ov éLexevTngav. i. \n\n29. Luke xxiii.48. 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \nap"
+        },
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4588622,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": " 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \napart; the family of the \nhouse of David apart, and \ntheir wives apart ; the fam- \n\n\noe 24. 30. \nRev. 1. 7. \n\n+ Heb. families, \n\nfamilies. \n\n\ncompunction, fear, penitence, imitation, \npatience, joy, hope, the feeling of compas- \nsi"
+        },
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4598930,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "n a reservoir, where the spoiling is \nfrom itself. In Jer. li, 36. pr (sing.) stands col- \n\n\nlectively for the whole supply of water. Tanchum \nhas 8) yj). 188, John vii. 37. 14Tb. iv. 14. \n16S. Cyr. 16 Dion. 17 Ezek. xlvii. 1, 8, 9. \n18 Jo. iii. 18. See vol. 1. pp. 212, 213. \n19 Acts ii. 37, 38. \n\n\n442 \nBees rn remembered: and also I \ncir. 487. __ will cause *the prophets \na2Pet.21. and the unclean spirit to \n\n\npass out of the land. \n\n3 And it shall come to \npass, that when any shall \nyet prophesy, then his fa- \nther and his mother that \n\n\npublic mention of terrible crimes (it has been \nobserved) produces imitation of the specific \nform of crime. Hence it was commanded, \n\n1make no menti"
+        },
+        {
+          "path": "data/clean/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 159725,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "e earth.\" To the Blood of Jesus alone was\nit reserved, that it should be shed for those who shed\nit. Him alone \"^God set forth, to be a propitiation\nthrough faith in His blood, to declare His righteousness for the remission of sins that are past.\" Him,\nwhen the multitudes \" were pricked in their heart,\"\non hearing that \" God had made that same Jesus\nwhom they had crucified, both Lord and Christ,\" the\nCol. i. 17, 18. S. Luke i. 33. y 2 Kings xxiv. 4.\n\n2s\\^h. ix. 26, 7. ^ 8. Matt, xxiii. 23-5. ^ j^qj^. iii. 25.\n\n\n88 The prophecy of Christ our Atoner\n\n\nApostles preached as the source of the forgiveness of\ntheir sins. Eepent and be baptised every one of you\nin the Xame of Jesus for the remission o"
+        },
+        {
+          "path": "data/clean/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 246025,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": " slain the Prince of life ^ : \" this again, in their\ndefence to the High Priest, '^by the l^ame of Jesus\nChrist of IS'azareth, Whom ye crucified. Whom God\nhath raised from the dead, by Him doth this man\nstand before you whole''.\" On that first preaching we\nhear that they ^^'were pricked in their heart ; \" on that\npreaching the first five thousand were joined to the\nChurch of Christ. This is still the entailed curse\nwhich they transmit from parent to child, the hatred\nof Christ, the blasphemy and the love of blaspheming\nHim Whom their fathers crucified because He declared\nHimself to be God. The hanged, he who was hanged,\nthe Crucified^, are among their favourite titles of\nblaspheming. This is t"
+        },
+        {
+          "path": "data/raw/1835-tracts-67-69-scriptural-views-of-holy-baptism.txt",
+          "offset": 166420,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "lly  as  well  as  in  spirit, \nto  \"  take  up  the  cross  and  follow  Him,\"  but  for  its  own  benefits \nin  and  for  itself.  Let  any  one  think  what,  according  to  his  views \nof  the  Christian  truth,  would  have  been  his  answer  to  the \nmultitude,  who,  \"  pricked  in  their  hearts,  asked  Peter  and  the \nrest,  Men  and  brethren,  what  shall  we  do  ?\"  I  doubt  that  their \nanswer  would  not  have  been,  \"  Repent  and  he  baptized  every  one \nof  you,  in  the  name  of  Jesus  Christ,  for  the  remission  of  sins, \nand  ye  shall  receive  the  gift  of  the  Holy  Ghost.\"  I  cannot  but \nthink  that  very  many  of  us  would  have  omitted  all  mention "
+        },
+        {
+          "path": "data/raw/1839-scriptural-views-of-holy-baptism-second-edition-enlarged.txt",
+          "offset": 595076,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "terally  as  well \nas  in  spirit,  to  \"  take  up  the  cross  and  follow  Him,\"  but  for  its  own \nbenefits,  in  and  for  itself.  Let  any  one  think  what,  according  to  his \nviews  of  Christian  truth,  would  have  been  his  answer  to  the  multi- \ntude, who,  \"pricked  in  their  hearts,  asked  Peter  and  the  rest.  Men \nand  brethren,  what  shall  we  do?\"  I  doubt  that  their  answer  would \nnot  have  been,  '^  Repentf  and  be  baptized  every  one  of  you,  in  the \nName  of  Jesus  Christ,  for  the  remission  of  sins,  and  ye  shall  receive \nthe  gift  of  the  Holy  Ghost.\"  And  thereupon  follows  immediately \nthat  further  exhortation,  \"withf  many  oth"
+        },
+        {
+          "path": "data/raw/1839-scriptural-views-of-holy-baptism-second-edition-enlarged.txt",
+          "offset": 998994,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": " c.  See  Liturgies,  below. \n\nI \"  After  His  Resurrection,  He  sendeth  the  Apostles  to  the  nations,  and  com- \nmands them  to  baptize  in  the  mystery  of  the  Trinity.\"     Jerome,  ad  loc. \n\nft  Tertull.  1.  c.  Liturgies,  below. \n\nij  Cen.  xxi.  16,  20.  T[  Acts  ii.  37-  sqq. \n\n■**  vv.  40,  47.  ft  Gen.  xxi,  18,  20. \n\nit  L  c.  p.  374. \n\n\n280 \n\nhow  much  is  said  of  \"wells\"  in  the  history  of  the  patriarchs  ;  that  it \nwas  by  a  well  that  the  servant  of  Abraham  found  Rebecca,  and  \"the \nmarriage  whence  was  to  issue  the  line  of  Christ  took  its  beginning \nand  first  covenant  by  water  ;\"*  that  the  well  furnished  the "
+        },
+        {
+          "path": "data/raw/1841-the-articles-treated-on-in-tract-90-reconsidered.txt",
+          "offset": 240607,
+          "pattern": "repent,?\\s+and\\s+be\\s+baptiz(?:ed|ecl)\\s+every\\s+one\\s+of\\s+you",
+          "heading_context": false,
+          "context": "rescribed as \naltogether necessary to salvation. Hereto belong passages \nwhich require repentance, as an antecedent condition, \nwithout which no one obtains forgiveness of sins from \nGod. Such occur every where in the New Testament ; \nto take then one or two only; Acts ii. 38. ‘ Repent, and \nbe baptized every one of you in the Name of Jesus Christ \nfor the remission of sins, and ye shall receive the gift of \nthe Holy Ghost;’ and Acts iv. 19. * Repent therefore, \n\n\n£ Harm. Apost. c. 2. §. 6, 7. \n\n\nArt. xii. xiii. — Works before and after Justification. 145 \n\n\nand be converted, that your sins may be blotted out, \nwhen the times of refreshing shall come from the Presence \nof the Lord.’ In these places, any one must"
+        },
+        {
+          "path": "data/raw/1842-a-letter-to-the-archbishop-of-canterbury.txt",
+          "offset": 136887,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "but  to  a  sadly  irreverent  way  of  preaching  it,  as \nthe  means  of  conversion,  which  has  been  too  com- \nmon. Judgment  to  come,  not  the  Atonement,  is \nthe  doctrine  preached  by  the  Apostles  as  the  means \nof  conversion ;  and  then,  when  men  \"  were  pricked \nin  their  heart,\"  \"  remission  of  sins.\"  Even  the \nschool  in  question  abstractedly  acknowledged  the \nprinciple,  in  that  their  Sermons  were  wont  to  con- \nsist of  two  parts ;  the  first,  inculcating  our  lost \ncondition  through  nature,  the  second,  salvation \nthrough  the  Blood  of  Christ.  Even  according  to \nthem,  the  Atonement  was  not  to  be  preached,  until \npeople  were  su"
+        },
+        {
+          "path": "data/raw/1850-the-royal-supremacy-not-an-arbitrary-authority.txt",
+          "offset": 422915,
+          "pattern": "repent,?\\s+and\\s+be\\s+baptiz(?:ed|ecl)\\s+every\\s+one\\s+of\\s+you",
+          "heading_context": false,
+          "context": "  Baptism  of  infants.  They \nare  \"baptized  for  the  remission  of  sins,\"  not  as  a \nfuture,  but  a  present  grace  of  God.  The  grace  of \nthe  Sacrament  is  given,  to  abide  indeed  in  the \nfuture,  but  it  is  given  at  the  time.  When  St.  Peter \nsaid,  \"  Repent,  and  be  baptized  every  one  of  you \nin  the  Name  of  Jesus  Christ  for  the  remission  of \nsins  \"  (Acts  ii.),  it  was  not  for  a  future,  but  a  present \nremission  of  sins.  When  Ananias  said  to  Paul,  \"  Be \nbaptized  and  wash  away  thy  sins \"  (Acts  xxii.),  the \nsins  were  blotted  out  then.  In  like  way  the  Article, \n\"  One  Baptism  for  the  remission  of  sins,\"  declares \nthat  \"  through  Bapti"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-i.txt",
+          "offset": 580104,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "nd as the doves to their windows ? \n“The Hebrews,” says S. Jerome, “ refer this \nto the coming of the Christ, Who, they hope, \nwill come ; we shew that it hath taken place \nalready. For both from Egypt and Assyria, i.e. \n\n\n61 Kings xiv. 8. Tiv. 2. 8 Rev. v. 5. \n9 Heb. tv. 12. 10 Acts ii. 37. \n11 Poe. 12 Js. lx. 8. \n\n\n116 \nee eA a bab Ephraim compass- \ncir. 740. _ eth me about with lies, and \nych, 12. 1. the house of Israel with \n\n\ndeceit: but Judah yet \nruleth with God, and \n\n\nHOSEA. \n\n\nis faithful ||with the , ey “ \nsaints. cir. 740. \n\n\n|| Or, with the \n\n\nCHAPTER XII. \nmost holy. \n\n\n1 A reproof of Ephraim, Judah, \nand Jacob. 3 By former favors \n\n\nfrom East and West, from North and "
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-ii.txt",
+          "offset": 2354035,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "ch “because” might without ambi- \nguity have been expressed (see Pusey’s Univ. \nSermons p. 142). There is then no excuse for the \nrenderings 4v6° Sy, LXX. or Aq. ody 6. Theod. has \nmpos we eis Ov éLexevTngav. i. \n\n29. Luke xxiii.48. 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \nap"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-ii.txt",
+          "offset": 2354267,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": " 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \napart; the family of the \nhouse of David apart, and \ntheir wives apart ; the fam- \n\n\noe 24. 30. \nRev. 1. 7. \n\n+ Heb. families, \n\nfamilies. \n\n\ncompunction, fear, penitence, imitation, \npatience, joy, hope, the feeling of compas- \nsi"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-ii.txt",
+          "offset": 2364575,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "n a reservoir, where the spoiling is \nfrom itself. In Jer. li, 36. pr (sing.) stands col- \n\n\nlectively for the whole supply of water. Tanchum \nhas 8) yj). 188, John vii. 37. 14Tb. iv. 14. \n16S. Cyr. 16 Dion. 17 Ezek. xlvii. 1, 8, 9. \n18 Jo. iii. 18. See vol. 1. pp. 212, 213. \n19 Acts ii. 37, 38. \n\n\n442 \nBees rn remembered: and also I \ncir. 487. __ will cause *the prophets \na2Pet.21. and the unclean spirit to \n\n\npass out of the land. \n\n3 And it shall come to \npass, that when any shall \nyet prophesy, then his fa- \nther and his mother that \n\n\npublic mention of terrible crimes (it has been \nobserved) produces imitation of the specific \nform of crime. Hence it was commanded, \n\n1make no menti"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 580280,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "nd as the doves to their windows ? \n“The Hebrews,” says S. Jerome, “ refer this \nto the coming of the Christ, Who, they hope, \nwill come ; we shew that it hath taken place \nalready. For both from Egypt and Assyria, i.e. \n\n\n61 Kings xiv. 8. Tiv. 2. 8 Rev. v. 5. \n9 Heb. tv. 12. 10 Acts ii. 37. \n11 Poe. 12 Js. lx. 8. \n\n\n116 \nee eA a bab Ephraim compass- \ncir. 740. _ eth me about with lies, and \nych, 12. 1. the house of Israel with \n\n\ndeceit: but Judah yet \nruleth with God, and \n\n\nHOSEA. \n\n\nis faithful ||with the , ey “ \nsaints. cir. 740. \n\n\n|| Or, with the \n\n\nCHAPTER XII. \nmost holy. \n\n\n1 A reproof of Ephraim, Judah, \nand Jacob. 3 By former favors \n\n\nfrom East and West, from North and "
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4588390,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "ch “because” might without ambi- \nguity have been expressed (see Pusey’s Univ. \nSermons p. 142). There is then no excuse for the \nrenderings 4v6° Sy, LXX. or Aq. ody 6. Theod. has \nmpos we eis Ov éLexevTngav. i. \n\n29. Luke xxiii.48. 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \nap"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4588622,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": " 3S. Cyr. 4S. Matt. xxvii. 54. \n\n\n5 xareviynoav Acts ii. 37. 6 Ib. 23,36. 7 Osor. \n8 Jer. vi. 26. 9 Amos viii. 10. 20 Alb. \n11 Col. i. 15. 12S, John i. 14. 13 Rom. xi. 26. \n14 Rev. i. 7. 15 Lap. \n\n\n440 \nBefore \nCHRIST 11 In that day shall \ncir. 487. _ there be a great \" mourn- \naActs2.37. ing in Jerusalem, °as the \n02 Kin, 23. 29. : ° \nChr 35,24, mourning of Hadadrim- \n\n\nmon in the valley of Me- \ngiddon. \n\n12 » And the land shall \nmourn, fevery family \napart; the family of the \nhouse of David apart, and \ntheir wives apart ; the fam- \n\n\noe 24. 30. \nRev. 1. 7. \n\n+ Heb. families, \n\nfamilies. \n\n\ncompunction, fear, penitence, imitation, \npatience, joy, hope, the feeling of compas- \nsi"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 4598930,
+          "pattern": "acts\\s*(?:ii|2)[.,\\s+:]+37(?:\\D+38)?\\b",
+          "heading_context": false,
+          "context": "n a reservoir, where the spoiling is \nfrom itself. In Jer. li, 36. pr (sing.) stands col- \n\n\nlectively for the whole supply of water. Tanchum \nhas 8) yj). 188, John vii. 37. 14Tb. iv. 14. \n16S. Cyr. 16 Dion. 17 Ezek. xlvii. 1, 8, 9. \n18 Jo. iii. 18. See vol. 1. pp. 212, 213. \n19 Acts ii. 37, 38. \n\n\n442 \nBees rn remembered: and also I \ncir. 487. __ will cause *the prophets \na2Pet.21. and the unclean spirit to \n\n\npass out of the land. \n\n3 And it shall come to \npass, that when any shall \nyet prophesy, then his fa- \nther and his mother that \n\n\npublic mention of terrible crimes (it has been \nobserved) produces imitation of the specific \nform of crime. Hence it was commanded, \n\n1make no menti"
+        },
+        {
+          "path": "data/raw/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 189930,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": "reserved,  that  it  should  be  shed  for  those  who  shed \nit.  Him  alone  \"^God  set  forth,  to  be  a  propitiation \nthrough  faith  in  His  blood,  to  declare  His  righteous- \nness for  the  remission  of  sins  that  are  past.\"  Him, \nwhen  the  multitudes  \"  were  pricked  in  their  heart,\" \non  hearing  that  \"  God  had  made  that  same  Jesus \nwhom  they  had  crucified,  both  Lord  and  Christ,\"  the \nCol.  i.  17,  18.  S.  Luke  i.  33.         y  2  Kings  xxiv.  4. \n\n2s\\^h.  ix.  26,  7.       ^  8.  Matt,  xxiii.  23-5.       ^  j^qj^.  iii.  25. \n\n\n88         The  prophecy  of  Christ  our  Atoner \n\n\nApostles  preached  as  the  source  of  the  forgiveness  of \ntheir "
+        },
+        {
+          "path": "data/raw/1872-university-sermons-vol-ii-sermons-1859-1872.txt",
+          "offset": 292741,
+          "pattern": "pricked\\s+in\\s+their\\s+heart",
+          "heading_context": false,
+          "context": " in  their \ndefence  to  the  High  Priest,  '^by  the  l^ame  of  Jesus \nChrist  of  IS'azareth,  Whom  ye  crucified.  Whom  God \nhath  raised  from  the  dead,  by  Him  doth  this  man \nstand  before  you  whole''.\"  On  that  first  preaching  we \nhear  that  they  ^^'were  pricked  in  their  heart ; \"  on  that \npreaching  the  first  five  thousand  were  joined  to  the \nChurch  of  Christ.  This  is  still  the  entailed  curse \nwhich  they  transmit  from  parent  to  child,  the  hatred \nof  Christ,  the  blasphemy  and  the  love  of  blaspheming \nHim  Whom  their  fathers  crucified  because  He  declared \nHimself  to  be  God.  The  hanged,  he  who  was  hanged, \nthe  Crucified^, "
+        }
+      ]
+    },
+    {
+      "id": "m198",
+      "title": "The love of God the Holy Ghost for individual souls",
+      "scripture": "No text",
+      "total_hits": 11,
+      "hits": [
+        {
+          "path": "data/clean/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 137724,
+          "pattern": "love\\s+of\\s+(?:god|the)\\s+holy\\s+ghost",
+          "heading_context": false,
+          "context": " Before, she said, “Come, let \nme go afier my lovers ;”” now, she says, “Come \nlet me go and let me return,” as the prodigal in \nthe Gospel, I will arise and go to my Father. \n\nTo my first husband. “God is the first Hus- \nband of the soul, which, while yet pure, He, \nthrough the love of the Holy Ghost, united \nwith Himself. Him the soul longeth for, when \nit findeth manifold bitternesses, as thorns, \nin those delights of time and sense which it \ncoveted. For when the soul begins to be \ngnawed by the sorrows of the world which \nshe loveth, then she understandeth more \nfully, how it was better with her, with her \nformer husband. Those whom a perverse \nwill led astray, distress mostly converts.” "
+        },
+        {
+          "path": "data/clean/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 119802,
+          "pattern": "love\\s+of\\s+god.{0,25}holy\\s+ghost.{0,30}individual\\s+souls",
+          "heading_context": false,
+          "context": "aved\nus. Who bids us help those whom also He bought with\nHis Precious Blood ? He will help us ; only let us\nthirst, through His grace, for that for which He said\non the Cross, \" I thirst,\" the salvation of mankind.\nLord, teach us to pray, as Thou wilt hear !\n\n\nADDRESS VII.\n\n\nThe love of God the Holy Ghost for individual souls.\n\n\nIn dwelling on the love of Jesus for individual\nsouls, the Glory of the Godhead has been shrouded\nby the Humanity, Which, for love of us, He assumed.\nWe have seen ^^ God manifest in the flesh,\" though\nthe sight of His Godhead, with that of the Father\nand of the Holy Ghost, is the fruition of eternity. In\nthinking of the love of God the Holy Ghost, we are\nbrought face to face with God's immedia"
+        },
+        {
+          "path": "data/clean/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 119818,
+          "pattern": "holy\\s+ghost.{0,25}individual\\s+souls",
+          "heading_context": false,
+          "context": "s us help those whom also He bought with\nHis Precious Blood ? He will help us ; only let us\nthirst, through His grace, for that for which He said\non the Cross, \" I thirst,\" the salvation of mankind.\nLord, teach us to pray, as Thou wilt hear !\n\n\nADDRESS VII.\n\n\nThe love of God the Holy Ghost for individual souls.\n\n\nIn dwelling on the love of Jesus for individual\nsouls, the Glory of the Godhead has been shrouded\nby the Humanity, Which, for love of us, He assumed.\nWe have seen ^^ God manifest in the flesh,\" though\nthe sight of His Godhead, with that of the Father\nand of the Holy Ghost, is the fruition of eternity. In\nthinking of the love of God the Holy Ghost, we are\nbrought face to face with God's immedia"
+        },
+        {
+          "path": "data/clean/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 120956,
+          "pattern": "love\\s+of\\s+god.{0,25}holy\\s+ghost.{0,30}individual\\s+souls",
+          "heading_context": false,
+          "context": " our material creation, transforming\nthings cold and hard and dead and unattractive\ninto its own unspeakable beauty. But in all this\nwide world the province of His love is every individual soul of man. He works where He is unacknowledged, unknown, unfelt, among those whose\n\n\nThe Love of God^he Holy Ghost for individual souls. 7 3\n\nlanguage has no name for His operations. What\nseem like the motions of conscience are the attractive movements of His grace, appealing to man, and\ndrawing him, if even to the Unknown God.\n\nTo us Christians He is the special gift of Jesus.\nHe is the common Gift of the Father and the Son ;\nbut Jesus sends Him from the Father. \" When the\nComforter is come. Whom I will send unto you from\nthe Fa"
+        },
+        {
+          "path": "data/clean/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 120971,
+          "pattern": "holy\\s+ghost.{0,25}individual\\s+souls",
+          "heading_context": false,
+          "context": "reation, transforming\nthings cold and hard and dead and unattractive\ninto its own unspeakable beauty. But in all this\nwide world the province of His love is every individual soul of man. He works where He is unacknowledged, unknown, unfelt, among those whose\n\n\nThe Love of God^he Holy Ghost for individual souls. 7 3\n\nlanguage has no name for His operations. What\nseem like the motions of conscience are the attractive movements of His grace, appealing to man, and\ndrawing him, if even to the Unknown God.\n\nTo us Christians He is the special gift of Jesus.\nHe is the common Gift of the Father and the Son ;\nbut Jesus sends Him from the Father. \" When the\nComforter is come. Whom I will send unto you from\nthe Fa"
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary-vol-i.txt",
+          "offset": 137548,
+          "pattern": "love\\s+of\\s+(?:god|the)\\s+holy\\s+ghost",
+          "heading_context": false,
+          "context": " Before, she said, “Come, let \nme go afier my lovers ;”” now, she says, “Come \nlet me go and let me return,” as the prodigal in \nthe Gospel, I will arise and go to my Father. \n\nTo my first husband. “God is the first Hus- \nband of the soul, which, while yet pure, He, \nthrough the love of the Holy Ghost, united \nwith Himself. Him the soul longeth for, when \nit findeth manifold bitternesses, as thorns, \nin those delights of time and sense which it \ncoveted. For when the soul begins to be \ngnawed by the sorrows of the world which \nshe loveth, then she understandeth more \nfully, how it was better with her, with her \nformer husband. Those whom a perverse \nwill led astray, distress mostly converts.” "
+        },
+        {
+          "path": "data/raw/1860-the-minor-prophets-with-commentary.txt",
+          "offset": 137724,
+          "pattern": "love\\s+of\\s+(?:god|the)\\s+holy\\s+ghost",
+          "heading_context": false,
+          "context": " Before, she said, “Come, let \nme go afier my lovers ;”” now, she says, “Come \nlet me go and let me return,” as the prodigal in \nthe Gospel, I will arise and go to my Father. \n\nTo my first husband. “God is the first Hus- \nband of the soul, which, while yet pure, He, \nthrough the love of the Holy Ghost, united \nwith Himself. Him the soul longeth for, when \nit findeth manifold bitternesses, as thorns, \nin those delights of time and sense which it \ncoveted. For when the soul begins to be \ngnawed by the sorrows of the world which \nshe loveth, then she understandeth more \nfully, how it was better with her, with her \nformer husband. Those whom a perverse \nwill led astray, distress mostly converts.” "
+        },
+        {
+          "path": "data/raw/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 122917,
+          "pattern": "love\\s+of\\s+god.{0,25}holy\\s+ghost.{0,30}individual\\s+souls",
+          "heading_context": false,
+          "context": " Who bids us help those whom also He bought with \nHis Precious Blood ? He will help us ; only let us \nthirst, through His grace, for that for which He said \non the Cross, \" I thirst,\" the salvation of mankind. \nLord, teach us to pray, as Thou wilt hear ! \n\n\n\nADDRESS VII. \n\n\n\nThe love of God the Holy Ghost for individual souls. \n\n\n\nIn dwelling on the love of Jesus for individual \nsouls, the Glory of the Godhead has been shrouded \nby the Humanity, Which, for love of us, He assumed. \nWe have seen ^^ God manifest in the flesh,\" though \nthe sight of His Godhead, with that of the Father \nand of the Holy Ghost, is the fruition of eternity. In \nthinking of the love of God the Holy Ghost, we are \nbrought face to face with God'"
+        },
+        {
+          "path": "data/raw/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 122933,
+          "pattern": "holy\\s+ghost.{0,25}individual\\s+souls",
+          "heading_context": false,
+          "context": "p those whom also He bought with \nHis Precious Blood ? He will help us ; only let us \nthirst, through His grace, for that for which He said \non the Cross, \" I thirst,\" the salvation of mankind. \nLord, teach us to pray, as Thou wilt hear ! \n\n\n\nADDRESS VII. \n\n\n\nThe love of God the Holy Ghost for individual souls. \n\n\n\nIn dwelling on the love of Jesus for individual \nsouls, the Glory of the Godhead has been shrouded \nby the Humanity, Which, for love of us, He assumed. \nWe have seen ^^ God manifest in the flesh,\" though \nthe sight of His Godhead, with that of the Father \nand of the Holy Ghost, is the fruition of eternity. In \nthinking of the love of God the Holy Ghost, we are \nbrought face to face with God'"
+        },
+        {
+          "path": "data/raw/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 124102,
+          "pattern": "love\\s+of\\s+god.{0,25}holy\\s+ghost.{0,30}individual\\s+souls",
+          "heading_context": false,
+          "context": "al creation, transforming \nthings cold and hard and dead and unattractive \ninto its own unspeakable beauty. But in all this \nwide world the province of His love is every indi- \nvidual soul of man. He works where He is un- \nacknowledged, unknown, unfelt, among those whose \n\n\n\nThe Love of God^he Holy Ghost for individual souls. 7 3 \n\nlanguage has no name for His operations. What \nseem like the motions of conscience are the attrac- \ntive movements of His grace, appealing to man, and \ndrawing him, if even to the Unknown God. \n\nTo us Christians He is the special gift of Jesus. \nHe is the common Gift of the Father and the Son ; \nbut Jesus sends Him from the Father. \" When the \nComforter is come. Whom I will send unto you f"
+        },
+        {
+          "path": "data/raw/1868-eleven-addresses-during-a-retreat-of-the-companions-of-t.txt",
+          "offset": 124117,
+          "pattern": "holy\\s+ghost.{0,25}individual\\s+souls",
+          "heading_context": false,
+          "context": "ansforming \nthings cold and hard and dead and unattractive \ninto its own unspeakable beauty. But in all this \nwide world the province of His love is every indi- \nvidual soul of man. He works where He is un- \nacknowledged, unknown, unfelt, among those whose \n\n\n\nThe Love of God^he Holy Ghost for individual souls. 7 3 \n\nlanguage has no name for His operations. What \nseem like the motions of conscience are the attrac- \ntive movements of His grace, appealing to man, and \ndrawing him, if even to the Unknown God. \n\nTo us Christians He is the special gift of Jesus. \nHe is the common Gift of the Father and the Son ; \nbut Jesus sends Him from the Father. \" When the \nComforter is come. Whom I will send unto you f"
+        }
+      ]
+    }
+  ]
+}
