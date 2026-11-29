@@ -6,6 +6,7 @@ import re, json, html, unicodedata, difflib, shutil
 from pathlib import Path
 from sermon_verified_university import explicit_university_spans
 from sermon_verified_occasional import explicit_occasional_spans
+from sermon_verified_parochial import explicit_parochial_spans
 
 VOLUMES = {
  'PS1':('1848-parochial-sermons-vol-i-advent-to-whitsuntide','Parochial Sermons I',1848),
@@ -274,6 +275,7 @@ def find_entries(root):
  src=load_sources(root)
  pinned=explicit_university_spans(src)
  pinned.update(explicit_occasional_spans(src))
+ pinned.update(explicit_parochial_spans(src))
  rows=[]
  for e in data['entries']:
   row=dict(e)

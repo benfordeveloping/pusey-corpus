@@ -1,0 +1,61 @@
+name: Recover remaining Pusey sermons and publish (one-time)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/final-sermon-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild, verify all newly bounded sermons, and audit all repository texts
+        run: |
+          python tools/test_search_scope.py
+          python tools/test_google_books_cleanup.py
+          python build.py
+          python tools/test_owner_imports.py
+          python tools/test_sermon_search.py
+          python tools/test_liddon.py
+          python tools/final_repository_sermon_audit.py
+      - name: Save complete audit report in repository
+        run: |
+          git config user.name "Pusey Corpus"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sermons/final_repository_audit.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record full repository search for remaining sermon texts"
+            git push origin main
+          fi
+      - name: Index independent static collections
+        run: |
+          npx -y pagefind@1.4.0 --site site --glob 'works/**/*.html'
+          npx -y pagefind@1.4.0 --site site --glob 'sermons/m???.html' --output-subdir sermons/pagefind
+          npx -y pagefind@1.4.0 --site site --glob 'liddon/sections/*.html' --output-subdir liddon/pagefind
+          test -f site/pagefind/pagefind.js
+          test -f site/sermons/pagefind/pagefind.js
+          test -f site/liddon/pagefind/pagefind.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy static corpus
+        id: deployment
+        uses: actions/deploy-pages@v4
