@@ -4,7 +4,7 @@
   "title": "Occasional Parochial Sermons",
   "category": "Sermons",
   "contribution": "authored",
-  "notes": "Collected 1865 edition (thirteen sermons; supplied Internet Archive OCR has the text of I–XII and the title page only of XIII).",
+  "notes": "Complete 13-sermon reading text assembled from the 1865 collected edition and the independently transcribed 1856 Grove pamphlet. Original IA raw OCR retained unchanged.",
   "indexing_scope": "full_original_work",
   "archive_id": "bwb_C0-AMM-630",
   "status": "downloaded",
@@ -19,7 +19,7 @@
   "source_score": "verified-seed",
   "encoding": "utf-8-sig",
   "original_sha256": "034ced7d123a74332e0eff2eed5ecb65367ba8d6502d875cccbd1f9a9b30741d",
-  "word_count": 99276,
+  "word_count": 111763,
   "qc": "100,188 words; 0 page placeholders",
   "authorship_review_needed": false,
   "volume_review_needed": false,
@@ -97,6 +97,12 @@
       "end_before": "1 Taken from a Prayer in the Service for the Ordering of Priests."
     }
   ],
-  "ocr_coverage": "Sermons I–XII complete in supplied OCR; XIII title page only.",
-  "owner_supplied_ocr_url": "https://archive.org/stream/bwb_C0-AMM-630/bwb_C0-AMM-630_djvu.txt"
+  "ocr_coverage": "Sermons I–XII from Internet Archive OCR; XIII supplied from the 1856 Project Canterbury transcription.",
+  "owner_supplied_ocr_url": "https://archive.org/stream/bwb_C0-AMM-630/bwb_C0-AMM-630_djvu.txt",
+  "supplemental_source": {
+    "sermon_id": "m035",
+    "url": "https://anglicanhistory.org/pusey/grove1832.html",
+    "edition_year": 1856,
+    "reason": "The collected-edition OCR ends at the Grove title page."
+  }
 }
