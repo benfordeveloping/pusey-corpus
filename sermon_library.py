@@ -392,7 +392,7 @@ def write_site(root,site):
  intro+='<section class="search-panel"><label for="q" class="eyebrow">Search the full text of the sermons</label>'
  intro+='<div class="query-row"><input id="q" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div>'
  intro+='<div class="year-row"><span>Preaching years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div>'
- intro+='<div class="filter-row"><span>Searches every word of the '+str(len(available))+' available sermons. Where an exact preaching year is unknown, overlapping documented date ranges are included; undated sermons are included in the default search only.</span></div></section>'
+ intro+='<div class="filter-row"><span>Searches every word of the '+str(len(available))+' available sermons. Where an exact preaching year is unknown, overlapping documented date ranges are included; sermons with wholly unknown dates are included in every search.</span></div></section>'
  intro+='<section id="sermon-search-results" hidden><p id="search-count" class="notice" role="status" aria-live="polite"></p>'
  intro+='<ol id="search-hits" class="results"></ol><button id="search-more" class="more" hidden>Show 20 more results</button></section>'
  intro+='<section id="sermon-browse"><h2>Browse the sermon catalogue</h2>'
@@ -418,7 +418,7 @@ const readable=data.filter(e=>e.status==='available');
 function dateMatches(date,from,to){
  if(from===DEFAULT_FROM&&to===DEFAULT_TO)return true;
  const lo=date?.earliest,hi=date?.latest;
- if(lo==null&&hi==null)return false;
+ if(lo==null&&hi==null)return true;
  return (lo==null||lo<=to)&&(hi==null||hi>=from);
 }
 const sort=document.querySelector('#sort');
