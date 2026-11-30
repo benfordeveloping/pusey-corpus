@@ -27,7 +27,16 @@ assert 'id="scope"' not in main and "querySelector('#scope')" not in js
 assert "querySelector('#sort')" in js and 'browseQ' not in js
 assert "let items=[...data]" in js, "Browse must retain all catalogue entries"
 assert 'href="missing.html"' in main, "Retain access to the unresolved-sermon list"
-assert 'type="module" src="listing.js"' in main
+assert 'type="module" src="listing-browse2.js"' in main
+assert (sermons / "listing-browse2.js").read_text(encoding="utf-8") == js
+# The catalogue must be visible before any JavaScript runs.
+preloaded = main.split('<ol id="list" style="padding-left:0">', 1)[1].split('</ol>', 1)[0]
+assert preloaded.count('<li ') == len(entries), "Preload every catalogue entry in HTML"
+assert f'{len(entries)} sermons shown' in main
+assert re.findall(r'href="(m\\d{3}\\.html)"', preloaded) == [
+    e["id"] + ".html" for e in sorted(entries, key=lambda e: e["order"]) if e["status"] == "available"
+], "Static catalogue links must include all readable sermons in Madan order"
+assert preloaded.count('Text not yet located') == len(missing)
 assert "import('./pagefind/pagefind.js')" in js, "Sermon search must use its own Pagefind index"
 assert "searchWithOcrVariants(p,query)" in js, "Search sermon text, including bounded OCR variants"
 assert "from '../ocr_variants.js'" in js, "Use shared OCR search helper"
