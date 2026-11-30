@@ -24,7 +24,7 @@ a{color:#77502d}a:hover{color:#4c3117}header{background:#fff;border-bottom:1px s
 header .subtitle{font-size:12px;color:var(--muted)}.wrap{max-width:1000px;margin:0 auto;padding:32px 24px 75px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2}h1{font-size:clamp(30px,4.5vw,49px);margin:8px 0 12px;font-weight:500}h2{font-size:24px;font-weight:500}p.intro{color:#52616e;max-width:720px;font-size:18px}.stats{font-size:13px;color:var(--muted);margin:17px 0 28px}
 .search-panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:21px;box-shadow:0 3px 16px #30201008}.query-row{display:flex;gap:12px}.query-row input{flex:1;min-width:0;padding:12px 15px;font-size:19px;border:1px solid #c9c8c3;border-radius:7px;background:white}.query-row input:focus{outline:2px solid #9c8064}.filter-row{display:flex;gap:15px;align-items:center;margin-top:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}.filter-row select{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:white}.filter-row #work{width:min(100%,365px)}.filter-or{font-weight:600;color:var(--muted)}.filter-note{flex-basis:100%;font-size:12px}
-.and-toggle{border:0;padding:4px 0;background:none;color:#77502d;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;margin:5px 0}.and-toggle:hover{color:#4c3117}.query-row[hidden]{display:none}
+.and-toggle{color:#77502d;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;margin:5px 0;display:inline-block}.and-toggle:hover{color:#4c3117}.and-toggle::-webkit-details-marker{display:none}#and-details:not([open]) #and-row{display:none!important}
 .year-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:var(--muted);font-size:13px}.year-row input{width:85px;padding:8px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit}.year-row input:focus{outline:2px solid #9c8064}.year-row input[aria-invalid="true"]{border-color:#a54c39}
 .notice{color:var(--muted);font-size:13px;margin:18px 0}.results{list-style:none;padding:0;margin:0}.result{border-bottom:1px solid var(--line);padding:23px 0}.result h3{font-size:20px;margin:0 0 2px}.result h3 a{text-decoration:none}.result .meta{font-size:13px;color:var(--muted)}.result .excerpt{font-family:Georgia,Cambria,serif;font-size:17px;line-height:1.8;color:#34322e;margin:10px 0 0}.result mark,mark{background:#ffe4a5;border-radius:2px;padding:0 2px}.more{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:7px;cursor:pointer;font:inherit;margin:24px 0}
 .catalogue{margin-top:60px}.catalogue .item{display:grid;grid-template-columns:68px 1fr auto;gap:16px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}.catalogue .item .date{color:var(--muted);font-size:13px}.catalogue .item .name{font-weight:600}.catalogue .item .source{font-size:12px;color:var(--muted)}.state{font-size:12px;white-space:nowrap;color:var(--muted)}.state.ready{color:#27664a}
@@ -39,14 +39,13 @@ h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2}h1{font-size:clamp(30
 
 JS='''
 import {searchWithOcrVariants} from './ocr_variants.js';
-import {searchSentences} from './sentence_search.js';
+import {searchSentences} from './sentence-search-and2.js';
 const input = document.querySelector('#query');
 const andInput = document.querySelector('#query-and');
-const andRow = document.querySelector('#and-row');
+const andDetails = document.querySelector('#and-details');
 const andToggle = document.querySelector('#and-toggle');
 function showAnd(open){
-  andRow.hidden=!open;
-  andToggle.setAttribute('aria-expanded',String(open));
+  andDetails.open=open;
   andToggle.textContent=open?'Remove And':'And';
 }
 const category = document.querySelector('#category');
@@ -113,7 +112,7 @@ async function runSearch(){
   const mySequence=++sequence;
   results.replaceChildren();shown=0;all=[];more.hidden=true;
   const q=input.value.trim();
-  const q2=andRow.hidden?'':andInput.value.trim();
+  const q2=andDetails.open?andInput.value.trim():'';
   const url=new URL(location.href);
   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
   if(q2)url.searchParams.set('and',q2);else url.searchParams.delete('and');
@@ -166,10 +165,9 @@ function scheduleSearch(){
 }
 input.addEventListener('input',scheduleSearch);
 andInput.addEventListener('input',scheduleSearch);
-andToggle.addEventListener('click',()=>{
-  const opening=andRow.hidden;
-  showAnd(opening);
-  if(opening)andInput.focus();
+andDetails.addEventListener('toggle',()=>{
+  andToggle.textContent=andDetails.open?'Remove And':'And';
+  if(andDetails.open){andInput.focus();if(andInput.value.trim())scheduleSearch();}
   else {andInput.value='';scheduleSearch();}
 });
 yearFrom.addEventListener('input',scheduleSearch);
@@ -371,7 +369,7 @@ def render_paragraphs(s):
     return '\n'.join(f'<p>{html.escape(p.strip())}</p>' for p in parts if p.strip())
 
 def frame(title,content,script='',metadata=''):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{metadata}<link rel="stylesheet" href="{script}style.css"></head><body><header><a class="brand" href="{script}index.html">The Pusey Corpus</a><div class="subtitle">A full-text concordance of the works of E. B. Pusey (1800–1882) · <a href="{script}sermons/index.html">Sermons</a></div></header>{content}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{metadata}<link rel="stylesheet" href="{script}style.css?v=and2"></head><body><header><a class="brand" href="{script}index.html">The Pusey Corpus</a><div class="subtitle">A full-text concordance of the works of E. B. Pusey (1800–1882) · <a href="{script}sermons/index.html">Sermons</a></div></header>{content}</body></html>'''
 
 def main():
     catalog=json.loads((ROOT/'bibliography.json').read_text(encoding='utf8'))['works']
@@ -384,7 +382,9 @@ def main():
     WORKSDIR.mkdir(exist_ok=True)
     (SITE/'style.css').write_text(CSS,encoding='utf8')
     (SITE/'search.js').write_text(JS,encoding='utf8')
+    (SITE/'search-and2.js').write_text(JS,encoding='utf8')
     (SITE/'sentence_search.js').write_text(SENTENCE_JS,encoding='utf8')
+    (SITE/'sentence-search-and2.js').write_text(SENTENCE_JS,encoding='utf8')
     (SITE/'reader.js').write_text(READER_JS,encoding='utf8')
     (SITE/'.nojekyll').touch()
     indexed=[];rows=[];total_words=0;section_total=0
@@ -455,7 +455,7 @@ def main():
     )
     if indexed:
         indexed_years=','.join(str(year) for year in sorted({w['year'] for w in indexed}))
-        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><button type="button" id="and-toggle" class="and-toggle" aria-expanded="false" aria-controls="and-row">And</button><div id="and-row" class="query-row" hidden><input id="query-and" type="search" aria-label="Second word or phrase in the same sentence" placeholder="And also in the same sentence…" autocomplete="off" spellcheck="false"></div><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div><div class="year-row" id="publication-years" data-years="'''+indexed_years+'''"><span>Publication years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search.js"></script>'''
+        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><details id="and-details"><summary id="and-toggle" class="and-toggle">And</summary><div id="and-row" class="query-row"><input id="query-and" type="search" aria-label="Second word or phrase in the same sentence" placeholder="And also in the same sentence…" autocomplete="off" spellcheck="false"></div></details><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div><div class="year-row" id="publication-years" data-years="'''+indexed_years+'''"><span>Publication years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search-and2.js"></script>'''
     else:
         search='<section id="complete-works-search" class="search-panel"><p><strong>Corpus is not indexed yet.</strong> The collection framework and bibliography are in place. Run the harvester to download OCR and rebuild the site, then run Pagefind to enable search.</p></section>'
     body=f'''<main class="wrap"><div class="eyebrow">The Digital Concordance</div><h1>The Works of E. B. Pusey</h1><p class="intro">Search Pusey’s own writings across theology, sermons, tracts, commentary, and correspondence. For translated or edited works, only his personally written introduction or preface is included. Search results identify the work immediately and open the text in full context.</p><nav class="collection-nav" aria-label="Explore the collections"><a class="sermons-button" href="#complete-works-search">Complete Works</a><a class="sermons-button" href="sermons/index.html">Sermons</a><a class="sermons-button" href="liddon/index.html">Liddon's Biography</a></nav><div class="stats">{len(indexed)} works indexed · {total_words:,} searchable words · {section_total:,} reading sections · {len(catalog)} bibliography items</div>{search}<section class="catalogue"><h2>Bibliography &amp; collection progress</h2><p class="notice">Based on the Bibliography of Major Works by Ben Jefferies, extracted from the Falconer Madan Bibliography at the end of Liddon's biography of E.B. Pusey</p>{''.join(blocks)}</section></main>'''
