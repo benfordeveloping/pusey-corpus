@@ -35,11 +35,12 @@ assert "yearFrom.addEventListener('input',scheduleSearch)" in js
 assert "yearTo.addEventListener('input',scheduleSearch)" in js
 assert "sermon_id:{any:eligible}" in js
 assert "dateMatches(e.date_info,from,to)" in js
+assert "if(lo==null&&hi==null)return true;" in js, "Undated sermons must always remain searchable"
 # The catalogue must be visible before any JavaScript runs.
 preloaded = main.split('<ol id="list" style="padding-left:0">', 1)[1].split('</ol>', 1)[0]
 assert preloaded.count('<li ') == len(entries), "Preload every catalogue entry in HTML"
 assert f'{len(entries)} sermons shown' in main
-assert re.findall(r'href="(m\\d{3}\\.html)"', preloaded) == [
+assert re.findall(r'href="(m\d{3}\.html)"', preloaded) == [
     e["id"] + ".html" for e in sorted(entries, key=lambda e: e["order"]) if e["status"] == "available"
 ], "Static catalogue links must include all readable sermons in Madan order"
 assert preloaded.count('Text not yet located') == len(missing)
