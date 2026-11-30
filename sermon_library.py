@@ -393,7 +393,7 @@ def write_site(root,site):
   return '<li style="list-style:none;padding:10px 0;border-bottom:1px solid #dcd8cf">'+title+'<span style="display:block;color:#64717d;font-size:13px">'+info+'</span></li>'
  preloaded=''.join(catalogue_item(e) for e in sorted(rows,key=lambda e:e['order']))
  intro='<main class="wrap"><p><a href="../index.html">← Corpus search</a></p><div class="eyebrow">The Digital Sermon Library</div>'
- intro+='<h1>The Published Sermons of E. B. Pusey</h1><p class="intro">A Scripture-ordered catalogue based on Falconer Madan’s Appendix B (1897), with individual sermons linked wherever safe extraction from existing volumes is possible.</p>'
+ intro+='<h1>The Published Sermons of E. B. Pusey</h1><p class="intro">A Scripture-ordered catalogue based on Falconer Madan’s Appendix B (1897).</p>'
  intro+='<div class="stats">'+str(len(rows))+' entries · '+str(len(available))+' readable sermon texts · '+str(len(missing))+' unresolved</div>'
  intro+='<section class="search-panel"><label for="q" class="eyebrow">Search the full text of the sermons</label>'
  intro+='<div class="query-row"><input id="q" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div>'
