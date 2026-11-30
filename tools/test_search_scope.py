@@ -57,16 +57,25 @@ def main():
             assert "still-pending" not in options
             assert '<select id="category">' in page
             assert 'class="filter-or"' in page
+            assert 'id="year-from" type="number" min="1" max="9999" step="1" value="1828"' in page
+            assert 'id="year-to" type="number" min="1" max="9999" step="1" value="1882"' in page
+            assert 'data-years="1840,1847"' in page
             for slug in ("sample-sermon", "sample-introduction"):
                 section = (build.WORKSDIR / slug / "0001.html").read_text(encoding="utf-8")
                 assert f'data-pagefind-filter="work_id[content]" content="{slug}"' in section
                 assert 'data-pagefind-filter="category[content]"' in section
+                year = 1840 if slug == "sample-sermon" else 1847
+                assert f'data-pagefind-filter="publication_year[content]" content="{year}"' in section
             js = (build.SITE / "search.js").read_text(encoding="utf-8")
             assert "filters:{work_id:work.value}" in js
             assert "if(category.value)work.value='';" in js
             assert "if(work.value)category.value='';" in js
             assert "url.searchParams.set('work',work.value)" in js
-            print("Search scope regression passed: unique work filters and exclusive dropdowns.")
+            assert "year >= from && year <= to" in js
+            assert "publication_year:{any:years}" in js
+            assert "yearFrom.addEventListener('input',scheduleSearch)" in js
+            assert "yearTo.addEventListener('input',scheduleSearch)" in js
+            print("Search scope regression passed: work, category and inclusive publication-year filters.")
     finally:
         for name, value in old.items():
             setattr(build, name, value)
