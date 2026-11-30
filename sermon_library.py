@@ -417,6 +417,8 @@ const DEFAULT_FROM=1828,DEFAULT_TO=1882;
 const readable=data.filter(e=>e.status==='available');
 function dateMatches(date,from,to){
  if(from===DEFAULT_FROM&&to===DEFAULT_TO)return true;
+ // Unknown dates are never grounds for excluding a sermon; partial dates
+ // are interpreted as open-ended intervals, not invented preaching years.
  const lo=date?.earliest,hi=date?.latest;
  if(lo==null&&hi==null)return true;
  return (lo==null||lo<=to)&&(hi==null||hi>=from);
