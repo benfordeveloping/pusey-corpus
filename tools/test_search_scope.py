@@ -9,9 +9,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build
+from ocr_light_cleanup import correct_ocr
 
 
 def main():
+    sample='The Eevelation of Christ and tlie doctrine of faitli are taught in the Church.'
+    corrected,counts=correct_ocr(sample)
+    assert corrected=='The Revelation of Christ and the doctrine of faith are taught in the Church.'
+    assert sum(counts.values())==3
+    assert correct_ocr(corrected)[0]==corrected
+    untouched='Elevation modern burn bum modem connexion shew honour. In principio tlie Deus erat. Καὶ tlie λόγος. יהוה tlie.'
+    assert correct_ocr(untouched)[0]==untouched
+    assert correct_ocr('The words tlie-like and tlie’s are preserved.')[0]=='The words tlie-like and tlie’s are preserved.'
     assert list(build.make_sentence_records(["Faith and", "charity abide. Hope remains."])) == [
         [1, "Faith and charity abide."], [2, "Hope remains."]]
     assert list(build.make_sentence_records(["St. Paul teaches faith. Charity follows."])) == [

@@ -9,6 +9,7 @@ from __future__ import annotations
 import html, json, re, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
+from ocr_light_cleanup import correct_ocr, audit_record, VERSION as OCR_CLEANUP_VERSION
 
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/'site'
@@ -388,6 +389,7 @@ def main():
     (SITE/'reader.js').write_text(READER_JS,encoding='utf8')
     (SITE/'.nojekyll').touch()
     indexed=[];rows=[];total_words=0;section_total=0
+    ocr_audit=[]
     for work in catalog:
         slug=work['id']
         txt=CLEAN/(slug+'.txt')
@@ -410,11 +412,14 @@ def main():
         ))
         if txt.exists() and work.get('index_by_default',True) and excerpt_approved:
             source=strip_google_books_front_matter(txt.read_text(encoding='utf8'))
+            source, correction_counts = correct_ocr(source)
             chunks=list(make_chunks(source))
             if not chunks: status='empty text'
             else:
                 place=WORKSDIR/slug
                 place.mkdir(exist_ok=True)
+                ocr_audit.append(audit_record(slug,work['title'],correction_counts))
+                (place/'text.txt').write_text(source,encoding='utf8')
                 (place/'sentences.json').write_text(json.dumps({'sections':len(chunks),'sentences':list(make_sentence_records(chunks))},ensure_ascii=False,separators=(',',':')),encoding='utf8')
                 # Remove obsolete numbered pages on rebuild.
                 for old in place.glob('*.html'):old.unlink()
@@ -463,6 +468,11 @@ def main():
     # Independent index drawn from Madan's Appendix B. No source text changes.
     import sermon_library
     sermon_library.write_site(ROOT,SITE)
+    sermon_audit_path=SITE/'sermons'/'ocr-cleanup-report.json'
+    sermon_audit=json.loads(sermon_audit_path.read_text(encoding='utf8'))['sermons'] if sermon_audit_path.exists() else []
+    report={'version':OCR_CLEANUP_VERSION,'works':ocr_audit,'sermons':sermon_audit,'work_count':len(ocr_audit),'sermon_count':len(sermon_audit),'work_replacements':sum(r['replacements'] for r in ocr_audit),'sermon_replacements':sum(r['replacements'] for r in sermon_audit)}
+    (SITE/'ocr-cleanup-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    print('LIGHT OCR CLEANUP '+json.dumps({k:v for k,v in report.items() if k not in ('works','sermons')}))
     import liddon_library
     liddon_library.build()
     print(f'Built {len(indexed)} works / {section_total} HTML sections / {total_words:,} words into {SITE}')

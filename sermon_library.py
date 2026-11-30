@@ -4,6 +4,7 @@ Never edits original OCR; uncertain boundaries remain unlinked.
 """
 import re, json, html, unicodedata, difflib, shutil
 from pathlib import Path
+from ocr_light_cleanup import correct_ocr, audit_record, VERSION as OCR_CLEANUP_VERSION
 from sermon_verified_university import explicit_university_spans
 from sermon_verified_occasional import explicit_occasional_spans
 from sermon_verified_parochial import explicit_parochial_spans
@@ -349,8 +350,12 @@ def write_site(root,site):
  out=site/'sermons';shutil.rmtree(out,ignore_errors=True);out.mkdir(parents=True,exist_ok=True)
  def escape(x):return html.escape(str(x or ''))
  available=[e for e in rows if e['status']=='available'];missing=[e for e in rows if e['status']!='available']
+ ocr_audit=[]
  for e in available:
   data=sources[e['code']]['t'][e['start']:e['end']]
+  # Clean only after extracting the original reviewed boundaries.
+  data, correction_counts=correct_ocr(data)
+  ocr_audit.append(audit_record(e['id'],e['title'],correction_counts))
   text='<p>'+escape(data).replace('\n\n','</p><p>').replace('\n',' ')+'</p>'
   h='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   h+='<title>'+escape(e['title'])+' — Pusey Sermons</title><link rel="stylesheet" href="../style.css">'
@@ -373,6 +378,7 @@ def write_site(root,site):
   h+='<article id="sermon-text" class="ocr" data-pagefind-body style="font:18px/1.8 Georgia,serif">'+text+'</article><p><a href="index.html">← Sermon catalogue</a></p></main>'
   h+='<script src="../reader.js" defer></script><script src="within.js" defer></script></body></html>'
   (out/(e['id']+'.html')).write_text(h,encoding='utf8')
+ (out/'ocr-cleanup-report.json').write_text(json.dumps({'version':OCR_CLEANUP_VERSION,'sermons':ocr_audit},ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  rows_json=json.dumps(rows,ensure_ascii=False).replace('</','<\\/')
  # Render the complete catalogue at build time so it is visible even if a
  # cached or unavailable script prevents the interactive controls from loading.
