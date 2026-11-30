@@ -23,7 +23,10 @@ assert 'id="search-hits"' in main and 'id="sermon-browse"' in main
 assert 'id="browse-q"' not in main, "Remove the redundant catalogue query box"
 assert 'id="sort"' in main and 'Chronological / date range' in main
 assert 'Title A–Z' in main and 'Scripture (Madan order)' in main
-assert 'id="scope"' in main and "querySelector('#sort')" in js and 'browseQ' not in js
+assert 'id="scope"' not in main and "querySelector('#scope')" not in js
+assert "querySelector('#sort')" in js and 'browseQ' not in js
+assert "let items=[...data]" in js, "Browse must retain all catalogue entries"
+assert 'href="missing.html"' in main, "Retain access to the unresolved-sermon list"
 assert 'type="module" src="listing.js"' in main
 assert "import('./pagefind/pagefind.js')" in js, "Sermon search must use its own Pagefind index"
 assert "searchWithOcrVariants(p,query)" in js, "Search sermon text, including bounded OCR variants"
