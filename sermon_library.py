@@ -373,6 +373,18 @@ def write_site(root,site):
   h+='<script src="../reader.js" defer></script><script src="within.js" defer></script></body></html>'
   (out/(e['id']+'.html')).write_text(h,encoding='utf8')
  rows_json=json.dumps(rows,ensure_ascii=False).replace('</','<\\/')
+ # Render the complete catalogue at build time so it is visible even if a
+ # cached or unavailable script prevents the interactive controls from loading.
+ def catalogue_item(e):
+  info=escape(e['scripture'])+' · '+escape(e['date_info']['label'])+' · '+escape(', '.join(e['refs']))
+  title=escape(e['title'])
+  if e['status']=='available':
+   title='<a href="'+escape(e['id'])+'.html" style="font:600 18px Georgia,serif">'+title+'</a>'
+  else:
+   title='<span style="font:600 18px Georgia,serif">'+title+'</span>'
+   info+=' · Text not yet located'
+  return '<li style="list-style:none;padding:10px 0;border-bottom:1px solid #dcd8cf">'+title+'<span style="display:block;color:#64717d;font-size:13px">'+info+'</span></li>'
+ preloaded=''.join(catalogue_item(e) for e in sorted(rows,key=lambda e:e['order']))
  intro='<main class="wrap"><p><a href="../index.html">← Corpus search</a></p><div class="eyebrow">The Digital Sermon Library</div>'
  intro+='<h1>The Published Sermons of E. B. Pusey</h1><p class="intro">A Scripture-ordered catalogue based on Falconer Madan’s Appendix B (1897), with individual sermons linked wherever safe extraction from existing volumes is possible.</p>'
  intro+='<div class="stats">'+str(len(rows))+' entries · '+str(len(available))+' readable sermon texts · '+str(len(missing))+' unresolved</div>'
@@ -383,9 +395,9 @@ def write_site(root,site):
  intro+='<ol id="search-hits" class="results"></ol><button id="search-more" class="more" hidden>Show 20 more results</button></section>'
  intro+='<section id="sermon-browse"><h2>Browse the sermon catalogue</h2>'
  intro+='<div class="search-panel"><div class="filter-row" style="margin-top:0"><label for="sort">Sort by:</label><select id="sort"><option value="scripture">Scripture (Madan order)</option><option value="date">Chronological / date range</option><option value="title">Title A–Z</option></select>'
- intro+='<a href="missing.html">Unresolved-sermon list</a></div></div><p id="count" class="notice"></p><ol id="list" style="padding-left:0"></ol></section>'
+ intro+='<a href="missing.html">Unresolved-sermon list</a></div></div><p id="count" class="notice">'+str(len(rows))+' sermons shown</p><ol id="list" style="padding-left:0">'+preloaded+'</ol></section>'
  intro+='<p class="notice">Preaching years are taken from Madan where stated; otherwise the interface gives a documented volume-level range rather than an invented year. OCR text is not fully proofread; the original sermon volumes remain available in the main corpus.</p>'
- intro+='<script type="application/json" id="data">'+rows_json+'</script><script type="module" src="listing.js"></script></main>'
+ intro+='<script type="application/json" id="data">'+rows_json+'</script><script type="module" src="listing-browse2.js"></script></main>'
  page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pusey Sermons | Digital Corpus</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../index.html">The Pusey Corpus</a> · <b>Sermons</b></header>'+intro+'</body></html>'
  (out/'index.html').write_text(page,encoding='utf8')
  li=''.join('<li style="padding:7px 0"><b>'+escape(e['title'])+'</b> — '+escape(e['scripture'])+' · '+escape(', '.join(e['refs']) or 'no source cited')+' · '+escape(e.get('reason'))+'</li>' for e in missing)
@@ -546,6 +558,9 @@ const initial=new URLSearchParams(location.search).get('q');
 if(initial)q.value=initial;
 drawBrowse();if(initial)runSearch();
 """,encoding='utf8')
+ # Retain listing.js for existing checks, and use a new filename in the page
+ # to avoid browsers reusing the old script that expected the Show dropdown.
+ (out/'listing-browse2.js').write_text((out/'listing.js').read_text(encoding='utf8'),encoding='utf8')
  (out/'within.js').write_text("""const box=document.querySelector('#sermon-text'),input=document.querySelector('#searchin'),msg=document.querySelector('#hits'),original=box.textContent;
 input.addEventListener('input',()=>{const query=input.value.trim().toLowerCase();box.textContent=original;if(!query){msg.textContent='';return;}const f=document.createDocumentFragment(),lower=original.toLowerCase();let last=0,n=0,at;
 while((at=lower.indexOf(query,last))>=0){f.append(document.createTextNode(original.slice(last,at)));const m=document.createElement('mark');m.textContent=original.slice(at,at+query.length);f.append(m);last=at+query.length;n++;}f.append(document.createTextNode(original.slice(last)));box.replaceChildren(f);msg.textContent=' '+n+' matches';box.querySelector('mark')?.scrollIntoView({block:'center'});});
