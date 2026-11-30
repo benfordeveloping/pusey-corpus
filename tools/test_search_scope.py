@@ -12,6 +12,12 @@ import build
 
 
 def main():
+    assert list(build.make_sentence_records(["Faith and", "charity abide. Hope remains."])) == [
+        [1, "Faith and charity abide."], [2, "Hope remains."]]
+    assert list(build.make_sentence_records(["St. Paul teaches faith. Charity follows."])) == [
+        [1, "St. Paul teaches faith."], [1, "Charity follows."]]
+    assert list(build.make_sentence_records(["Faith did. Charity followed."])) == [
+        [1, "Faith did."], [1, "Charity followed."]]
     old = {name: getattr(build, name) for name in ("ROOT", "SITE", "WORKSDIR", "CLEAN", "RECORDS")}
     try:
         with tempfile.TemporaryDirectory() as d:
@@ -57,6 +63,9 @@ def main():
             assert "still-pending" not in options
             assert '<select id="category">' in page
             assert 'class="filter-or"' in page
+            assert 'id="and-toggle"' in page and '>And</button>' in page
+            assert 'id="and-row" class="query-row" hidden' in page
+            assert 'id="query-and" type="search"' in page
             assert 'id="year-from" type="number" min="1" max="9999" step="1" value="1828"' in page
             assert 'id="year-to" type="number" min="1" max="9999" step="1" value="1882"' in page
             assert 'data-years="1840,1847"' in page
@@ -66,6 +75,10 @@ def main():
                 assert 'data-pagefind-filter="category[content]"' in section
                 year = 1840 if slug == "sample-sermon" else 1847
                 assert f'data-pagefind-filter="publication_year[content]" content="{year}"' in section
+                sentences = json.loads((build.WORKSDIR / slug / "sentences.json").read_text(encoding="utf-8"))
+                assert sentences["sections"] == 1
+                assert sentences["sentences"][0][0] == 1
+                assert "repentance" in sentences["sentences"][0][1]
             js = (build.SITE / "search.js").read_text(encoding="utf-8")
             assert "filters:{work_id:work.value}" in js
             assert "if(category.value)work.value='';" in js
@@ -75,6 +88,9 @@ def main():
             assert "publication_year:{any:years}" in js
             assert "yearFrom.addEventListener('input',scheduleSearch)" in js
             assert "yearTo.addEventListener('input',scheduleSearch)" in js
+            assert "searchSentences(q,q2,selected" in js
+            assert "url.searchParams.set('and',q2)" in js
+            assert (build.SITE / "sentence_search.js").is_file()
             print("Search scope regression passed: work, category and inclusive publication-year filters.")
     finally:
         for name, value in old.items():
