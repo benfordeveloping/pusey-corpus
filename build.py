@@ -24,6 +24,7 @@ a{color:#77502d}a:hover{color:#4c3117}header{background:#fff;border-bottom:1px s
 header .subtitle{font-size:12px;color:var(--muted)}.wrap{max-width:1000px;margin:0 auto;padding:32px 24px 75px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2}h1{font-size:clamp(30px,4.5vw,49px);margin:8px 0 12px;font-weight:500}h2{font-size:24px;font-weight:500}p.intro{color:#52616e;max-width:720px;font-size:18px}.stats{font-size:13px;color:var(--muted);margin:17px 0 28px}
 .search-panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:21px;box-shadow:0 3px 16px #30201008}.query-row{display:flex;gap:12px}.query-row input{flex:1;min-width:0;padding:12px 15px;font-size:19px;border:1px solid #c9c8c3;border-radius:7px;background:white}.query-row input:focus{outline:2px solid #9c8064}.filter-row{display:flex;gap:15px;align-items:center;margin-top:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}.filter-row select{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:white}.filter-row #work{width:min(100%,365px)}.filter-or{font-weight:600;color:var(--muted)}.filter-note{flex-basis:100%;font-size:12px}
+.year-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:var(--muted);font-size:13px}.year-row input{width:85px;padding:8px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit}.year-row input:focus{outline:2px solid #9c8064}.year-row input[aria-invalid="true"]{border-color:#a54c39}
 .notice{color:var(--muted);font-size:13px;margin:18px 0}.results{list-style:none;padding:0;margin:0}.result{border-bottom:1px solid var(--line);padding:23px 0}.result h3{font-size:20px;margin:0 0 2px}.result h3 a{text-decoration:none}.result .meta{font-size:13px;color:var(--muted)}.result .excerpt{font-family:Georgia,Cambria,serif;font-size:17px;line-height:1.8;color:#34322e;margin:10px 0 0}.result mark,mark{background:#ffe4a5;border-radius:2px;padding:0 2px}.more{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:7px;cursor:pointer;font:inherit;margin:24px 0}
 .catalogue{margin-top:60px}.catalogue .item{display:grid;grid-template-columns:68px 1fr auto;gap:16px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}.catalogue .item .date{color:var(--muted);font-size:13px}.catalogue .item .name{font-weight:600}.catalogue .item .source{font-size:12px;color:var(--muted)}.state{font-size:12px;white-space:nowrap;color:var(--muted)}.state.ready{color:#27664a}
 .reading{max-width:780px}.reading h1{font-size:32px}.reading .breadcrumbs{font-size:13px;color:var(--muted)}.reading .ocr{font:18px/1.78 Georgia,Cambria,serif;overflow-wrap:anywhere}.reading .ocr p{margin:1.05em 0}.reading .nav{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0}.reading .sourceinfo{font-size:13px;color:var(--muted)}.sermons-button{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:11px 19px;border-radius:7px;font-weight:700;text-decoration:none;margin:2px 0 16px}.sermons-button:hover{background:#4c3117;color:#fff}
@@ -40,12 +41,20 @@ import {searchWithOcrVariants} from './ocr_variants.js';
 const input = document.querySelector('#query');
 const category = document.querySelector('#category');
 const work = document.querySelector('#work');
+const yearFrom = document.querySelector('#year-from');
+const yearTo = document.querySelector('#year-to');
+const indexedYears = document.querySelector('#publication-years').dataset.years.split(',').filter(Boolean).map(Number);
+const DEFAULT_FROM=1828, DEFAULT_TO=1882;
 const count = document.querySelector('#result-count');
 const results = document.querySelector('#results');
 const more = document.querySelector('#more');
 const params = new URLSearchParams(location.search);
 const initial = params.get('q');
 if (initial) input.value=initial;
+for(const [key,field] of [['from',yearFrom],['to',yearTo]]){
+  const v=params.get(key);
+  if(v!==null && /^[0-9]{1,4}$/.test(v) && Number(v)>=1)field.value=v;
+}
 // Restore shareable search scope, with a single work taking precedence.
 const requestedWork = params.get('work');
 const requestedCategory = params.get('category');
@@ -96,22 +105,44 @@ async function runSearch(){
   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
   if(work.value)url.searchParams.set('work',work.value);else url.searchParams.delete('work');
   if(category.value)url.searchParams.set('category',category.value);else url.searchParams.delete('category');
+  const from=yearFrom.valueAsNumber, to=yearTo.valueAsNumber;
+  const validFrom=Number.isInteger(from)&&from>=1&&from<=9999;
+  const validTo=Number.isInteger(to)&&to>=1&&to<=9999;
+  yearFrom.setAttribute('aria-invalid',String(!validFrom||(validTo&&from>to)));
+  yearTo.setAttribute('aria-invalid',String(!validTo||(validFrom&&from>to)));
+  if(validFrom&&from!==DEFAULT_FROM)url.searchParams.set('from',String(from));else url.searchParams.delete('from');
+  if(validTo&&to!==DEFAULT_TO)url.searchParams.set('to',String(to));else url.searchParams.delete('to');
   history.replaceState(null,'',url.pathname+url.search);
+  if(!validFrom||!validTo||from>to){count.textContent='Enter two valid years, with the starting year no later than the ending year.';return;}
   if(!q){count.textContent='Enter a word or phrase to search the indexed texts.';return;}
+  const years=indexedYears.filter(year => year >= from && year <= to).map(String);
+  if(!years.length){count.textContent='0 matching text sections: no indexed works in this publication range.';return;}
   count.textContent='Searching…';
   try{
     const p=await loadEngine();
     const options=work.value ? {filters:{work_id:work.value}} : category.value ? {filters:{category:category.value}} : {};
+    if(mySequence!==sequence)return;
+    if(years.length!==indexedYears.length){
+      options.filters={...options.filters,publication_year:{any:years}};
+    }
     const found=await searchWithOcrVariants(p,q,options);
     if(mySequence!==sequence)return;
     all=found?.results||[];
     const selectedWork = work.options[work.selectedIndex]?.textContent || '';
     const scope = work.value ? ` within “${selectedWork}”` : category.value ? ` in ${category.value}` : ' across the corpus';
-    count.textContent=`${all.length.toLocaleString()} matching text sections${scope}. Each result identifies the work and opens the full passage.${found.additional?' Includes '+found.additional+' extra sections found through likely OCR misreadings.':''}`;
+    count.textContent=`${all.length.toLocaleString()} matching text sections${scope}, publication years ${from}–${to}. Each result identifies the work and opens the full passage.${found.additional?' Includes '+found.additional+' extra sections found through likely OCR misreadings.':''}`;
     await renderMore();
   }catch(err){if(mySequence===sequence)count.textContent='Search not yet available. Finish the harvesting and indexing steps first.';}
 }
-input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(runSearch,250)});
+function scheduleSearch(){
+  ++sequence;
+  clearTimeout(timer);
+  more.hidden=true;
+  timer=setTimeout(runSearch,250);
+}
+input.addEventListener('input',scheduleSearch);
+yearFrom.addEventListener('input',scheduleSearch);
+yearTo.addEventListener('input',scheduleSearch);
 category.addEventListener('change',()=>{
   if(category.value)work.value='';
   runSearch();
@@ -246,7 +277,7 @@ def main():
                 section_total+=len(chunks)
                 indexed.append({'id':slug,'title':work['title'],'year':work['year'],'category':work['category'],'words':wc,'sections':len(chunks),'source':rec.get('scan_url','')})
                 for i,chunk in enumerate(chunks,1):
-                    meta=f'''<meta data-pagefind-meta="work[content]" content="{html.escape(work['title'],quote=True)}"><meta data-pagefind-meta="year[content]" content="{work['year']}"><meta data-pagefind-meta="section[content]" content="Section {i} of {len(chunks)}"><meta data-pagefind-filter="category[content]" content="{html.escape(work['category'],quote=True)}"><meta data-pagefind-filter="work_id[content]" content="{html.escape(slug,quote=True)}">'''
+                    meta=f'''<meta data-pagefind-meta="work[content]" content="{html.escape(work['title'],quote=True)}"><meta data-pagefind-meta="year[content]" content="{work['year']}"><meta data-pagefind-filter="publication_year[content]" content="{work['year']}"><meta data-pagefind-meta="section[content]" content="Section {i} of {len(chunks)}"><meta data-pagefind-filter="category[content]" content="{html.escape(work['category'],quote=True)}"><meta data-pagefind-filter="work_id[content]" content="{html.escape(slug,quote=True)}">'''
                     navleft=f'<a href="{i-1:04d}.html">← Previous section</a>' if i>1 else '<span></span>'
                     navright=f'<a href="{i+1:04d}.html">Next section →</a>' if i<len(chunks) else '<span></span>'
                     scan=f'<a href="{html.escape(rec["scan_url"],quote=True)}" target="_blank" rel="noopener">Original scanned edition</a>' if rec.get('scan_url') else 'Source scan not recorded'
@@ -277,7 +308,8 @@ def main():
         for w in sorted(indexed,key=lambda w:(w['title'].casefold(),w['year'],w['id']))
     )
     if indexed:
-        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search.js"></script>'''
+        indexed_years=','.join(str(year) for year in sorted({w['year'] for w in indexed}))
+        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div><div class="year-row" id="publication-years" data-years="'''+indexed_years+'''"><span>Publication years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search.js"></script>'''
     else:
         search='<section id="complete-works-search" class="search-panel"><p><strong>Corpus is not indexed yet.</strong> The collection framework and bibliography are in place. Run the harvester to download OCR and rebuild the site, then run Pagefind to enable search.</p></section>'
     body=f'''<main class="wrap"><div class="eyebrow">The Digital Concordance</div><h1>The Works of E. B. Pusey</h1><p class="intro">Search Pusey’s own writings across theology, sermons, tracts, commentary, and correspondence. For translated or edited works, only his personally written introduction or preface is included. Search results identify the work immediately and open the text in full context.</p><nav class="collection-nav" aria-label="Explore the collections"><a class="sermons-button" href="#complete-works-search">Complete Works</a><a class="sermons-button" href="sermons/index.html">Sermons</a><a class="sermons-button" href="liddon/index.html">Liddon's Biography</a></nav><div class="stats">{len(indexed)} works indexed · {total_words:,} searchable words · {section_total:,} reading sections · {len(catalog)} bibliography items</div>{search}<section class="catalogue"><h2>Bibliography &amp; collection progress</h2><p class="notice">Based on the Bibliography of Major Works by Ben Jefferies, extracted from the Falconer Madan Bibliography at the end of Liddon's biography of E.B. Pusey</p>{''.join(blocks)}</section></main>'''
