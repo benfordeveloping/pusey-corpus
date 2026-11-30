@@ -360,6 +360,7 @@ def write_site(root,site):
   h+='<meta data-pagefind-meta="sermon_date[content]" content="'+escape(e['date_info']['label'])+'">'
   h+='<meta data-pagefind-meta="source[content]" content="'+escape(e['source_title'])+'">'
   h+='<meta data-pagefind-filter="collection[content]" content="sermons">'
+  h+='<meta data-pagefind-filter="sermon_id[content]" content="'+escape(e['id'])+'">'
   h+='</head><body>'
   h+='<header><a class="brand" href="../index.html">The Pusey Corpus</a> · <a href="index.html">Sermons</a></header>'
   h+='<main class="wrap" style="max-width:850px"><p><a href="index.html">← Sermon catalogue</a></p>'
@@ -390,15 +391,16 @@ def write_site(root,site):
  intro+='<div class="stats">'+str(len(rows))+' entries · '+str(len(available))+' readable sermon texts · '+str(len(missing))+' unresolved</div>'
  intro+='<section class="search-panel"><label for="q" class="eyebrow">Search the full text of the sermons</label>'
  intro+='<div class="query-row"><input id="q" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div>'
- intro+='<div class="filter-row"><span>Searches every word of the '+str(len(available))+' available sermons and shows matching passages, just like the main corpus search.</span></div></section>'
+ intro+='<div class="year-row"><span>Preaching years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div>'
+ intro+='<div class="filter-row"><span>Searches every word of the '+str(len(available))+' available sermons. Where an exact preaching year is unknown, overlapping documented date ranges are included; undated sermons are included in the default search only.</span></div></section>'
  intro+='<section id="sermon-search-results" hidden><p id="search-count" class="notice" role="status" aria-live="polite"></p>'
  intro+='<ol id="search-hits" class="results"></ol><button id="search-more" class="more" hidden>Show 20 more results</button></section>'
  intro+='<section id="sermon-browse"><h2>Browse the sermon catalogue</h2>'
  intro+='<div class="search-panel"><div class="filter-row" style="margin-top:0"><label for="sort">Sort by:</label><select id="sort"><option value="scripture">Scripture (Madan order)</option><option value="date">Chronological / date range</option><option value="title">Title A–Z</option></select>'
  intro+='<a href="missing.html">Unresolved-sermon list</a></div></div><p id="count" class="notice">'+str(len(rows))+' sermons shown</p><ol id="list" style="padding-left:0">'+preloaded+'</ol></section>'
  intro+='<p class="notice">Preaching years are taken from Madan where stated; otherwise the interface gives a documented volume-level range rather than an invented year. OCR text is not fully proofread; the original sermon volumes remain available in the main corpus.</p>'
- intro+='<script type="application/json" id="data">'+rows_json+'</script><script type="module" src="listing-browse2.js"></script></main>'
- page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pusey Sermons | Digital Corpus</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../index.html">The Pusey Corpus</a> · <b>Sermons</b></header>'+intro+'</body></html>'
+ intro+='<script type="application/json" id="data">'+rows_json+'</script><script type="module" src="listing-dates3.js"></script></main>'
+ page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pusey Sermons | Digital Corpus</title><link rel="stylesheet" href="../style.css?v=sermon-dates3"></head><body><header><a class="brand" href="../index.html">The Pusey Corpus</a> · <b>Sermons</b></header>'+intro+'</body></html>'
  (out/'index.html').write_text(page,encoding='utf8')
  li=''.join('<li style="padding:7px 0"><b>'+escape(e['title'])+'</b> — '+escape(e['scripture'])+' · '+escape(', '.join(e['refs']) or 'no source cited')+' · '+escape(e.get('reason'))+'</li>' for e in missing)
  missingpage='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unresolved Pusey sermons</title><link rel="stylesheet" href="../style.css"></head><body><header><a class="brand" href="../index.html">The Pusey Corpus</a> · <a href="index.html">Sermons</a></header><main class="wrap"><p><a href="index.html">← Sermons</a></p><h1>Sermons not yet located</h1><p>'+str(len(missing))+' entries from Madan’s 1897 index do not yet have a safely verified extraction. Additional scans and page identifications can help complete them.</p><p><a href="match_report.json">Matching audit (JSON)</a></p><ol>'+li+'</ol></main></body></html>'
@@ -410,6 +412,15 @@ def write_site(root,site):
 // of individual sermons in a completely separate sermon-only index.
 const data=JSON.parse(document.querySelector('#data').textContent);
 const q=document.querySelector('#q');
+const yearFrom=document.querySelector('#year-from'),yearTo=document.querySelector('#year-to');
+const DEFAULT_FROM=1828,DEFAULT_TO=1882;
+const readable=data.filter(e=>e.status==='available');
+function dateMatches(date,from,to){
+ if(from===DEFAULT_FROM&&to===DEFAULT_TO)return true;
+ const lo=date?.earliest,hi=date?.latest;
+ if(lo==null&&hi==null)return false;
+ return (lo==null||lo<=to)&&(hi==null||hi>=from);
+}
 const sort=document.querySelector('#sort');
 const browse=document.querySelector('#sermon-browse'),list=document.querySelector('#list'),count=document.querySelector('#count');
 const searchArea=document.querySelector('#sermon-search-results'),hits=document.querySelector('#search-hits');
@@ -532,35 +543,61 @@ async function runSearch(){
  const current=++sequence,query=q.value.trim();
  const url=new URL(location.href);
  if(query)url.searchParams.set('q',query);else url.searchParams.delete('q');
+ const from=yearFrom.valueAsNumber,to=yearTo.valueAsNumber;
+ const validFrom=Number.isInteger(from)&&from>=1&&from<=9999;
+ const validTo=Number.isInteger(to)&&to>=1&&to<=9999;
+ yearFrom.setAttribute('aria-invalid',String(!validFrom||(validTo&&from>to)));
+ yearTo.setAttribute('aria-invalid',String(!validTo||(validFrom&&from>to)));
+ if(validFrom&&from!==DEFAULT_FROM)url.searchParams.set('from',String(from));else url.searchParams.delete('from');
+ if(validTo&&to!==DEFAULT_TO)url.searchParams.set('to',String(to));else url.searchParams.delete('to');
  history.replaceState(null,'',url.pathname+url.search);
  hits.replaceChildren();shown=0;all=[];more.hidden=true;
  browse.hidden=!!query;searchArea.hidden=!query;
+ if(!validFrom||!validTo||from>to){
+  searchArea.hidden=false;
+  searchCount.textContent='Enter two valid years, with the starting year no later than the ending year.';
+  return;
+ }
  if(!query){searchCount.textContent='';return;}
+ const eligible=readable.filter(e=>dateMatches(e.date_info,from,to)).map(e=>e.id);
+ if(!eligible.length){searchCount.textContent='No indexed sermons have dates overlapping this range.';return;}
+ const options=eligible.length===readable.length?{}:{filters:{sermon_id:{any:eligible}}};
  searchCount.textContent='Searching sermon texts…';
  try{
   const p=await loadEngine();
-  const result=await searchWithOcrVariants(p,query);
+  if(current!==sequence)return;
+  const result=await searchWithOcrVariants(p,query,options);
   if(current!==sequence)return;
   all=result?.results||[];
   searchCount.textContent=all.length.toLocaleString()
-   +' sermons with matching full-text passages. Open a result to read the sermon in context.'
+   +' sermons with matching full-text passages, preaching years '+from+'–'+to+'. Open a result to read the sermon in context.'
    +(result.additional?' Includes '+result.additional+' sermons with possible OCR misreadings.':'');
-  if(!all.length)searchCount.textContent='No available sermon texts match that search. Try a different word or phrase.';
+  if(!all.length)searchCount.textContent='No available sermon texts match that search in the selected date range. Try a different word, phrase or range.';
   await renderMore();
  }catch(err){
   if(current===sequence)searchCount.textContent='Sermon search is currently unavailable. The full-text index may still be building.';
  }
 }
-q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(runSearch,250)});
+function scheduleSearch(){
+ ++sequence;clearTimeout(timer);more.hidden=true;timer=setTimeout(runSearch,250);
+}
+q.addEventListener('input',scheduleSearch);
+yearFrom.addEventListener('input',scheduleSearch);
+yearTo.addEventListener('input',scheduleSearch);
 sort.addEventListener('change',drawBrowse);
 more.addEventListener('click',renderMore);
 const initial=new URLSearchParams(location.search).get('q');
+const params=new URLSearchParams(location.search);
+for(const [key,field] of [['from',yearFrom],['to',yearTo]]){
+ const v=params.get(key);
+ if(v!==null&&/^[0-9]{1,4}$/.test(v)&&Number(v)>=1)field.value=v;
+}
 if(initial)q.value=initial;
-drawBrowse();if(initial)runSearch();
+drawBrowse();if(initial||params.has('from')||params.has('to'))runSearch();
 """,encoding='utf8')
  # Retain listing.js for existing checks, and use a new filename in the page
  # to avoid browsers reusing the old script that expected the Show dropdown.
- (out/'listing-browse2.js').write_text((out/'listing.js').read_text(encoding='utf8'),encoding='utf8')
+ (out/'listing-dates3.js').write_text((out/'listing.js').read_text(encoding='utf8'),encoding='utf8')
  (out/'within.js').write_text("""const box=document.querySelector('#sermon-text'),input=document.querySelector('#searchin'),msg=document.querySelector('#hits'),original=box.textContent;
 input.addEventListener('input',()=>{const query=input.value.trim().toLowerCase();box.textContent=original;if(!query){msg.textContent='';return;}const f=document.createDocumentFragment(),lower=original.toLowerCase();let last=0,n=0,at;
 while((at=lower.indexOf(query,last))>=0){f.append(document.createTextNode(original.slice(last,at)));const m=document.createElement('mark');m.textContent=original.slice(at,at+query.length);f.append(m);last=at+query.length;n++;}f.append(document.createTextNode(original.slice(last)));box.replaceChildren(f);msg.textContent=' '+n+' matches';box.querySelector('mark')?.scrollIntoView({block:'center'});});
