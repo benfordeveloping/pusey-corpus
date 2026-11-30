@@ -27,8 +27,14 @@ assert 'id="scope"' not in main and "querySelector('#scope')" not in js
 assert "querySelector('#sort')" in js and 'browseQ' not in js
 assert "let items=[...data]" in js, "Browse must retain all catalogue entries"
 assert 'href="missing.html"' in main, "Retain access to the unresolved-sermon list"
-assert 'type="module" src="listing-browse2.js"' in main
-assert (sermons / "listing-browse2.js").read_text(encoding="utf-8") == js
+assert 'type="module" src="listing-dates3.js"' in main
+assert (sermons / "listing-dates3.js").read_text(encoding="utf-8") == js
+assert 'id="year-from" type="number" min="1" max="9999" step="1" value="1828"' in main
+assert 'id="year-to" type="number" min="1" max="9999" step="1" value="1882"' in main
+assert "yearFrom.addEventListener('input',scheduleSearch)" in js
+assert "yearTo.addEventListener('input',scheduleSearch)" in js
+assert "sermon_id:{any:eligible}" in js
+assert "dateMatches(e.date_info,from,to)" in js
 # The catalogue must be visible before any JavaScript runs.
 preloaded = main.split('<ol id="list" style="padding-left:0">', 1)[1].split('</ol>', 1)[0]
 assert preloaded.count('<li ') == len(entries), "Preload every catalogue entry in HTML"
@@ -38,7 +44,7 @@ assert re.findall(r'href="(m\\d{3}\\.html)"', preloaded) == [
 ], "Static catalogue links must include all readable sermons in Madan order"
 assert preloaded.count('Text not yet located') == len(missing)
 assert "import('./pagefind/pagefind.js')" in js, "Sermon search must use its own Pagefind index"
-assert "searchWithOcrVariants(p,query)" in js, "Search sermon text, including bounded OCR variants"
+assert "searchWithOcrVariants(p,query,options)" in js, "Search sermon text, including bounded OCR variants"
 assert "from '../ocr_variants.js'" in js, "Use shared OCR search helper"
 assert "function hitSentence(d,query)" in js, "Compute contextual sermon sentences"
 assert "d.locations" in js, "Use Pagefind's actual match location in the OCR"
@@ -56,6 +62,7 @@ for sermon in sample:
     assert '<meta data-pagefind-meta="sermon_title[content]"' in page
     assert '<meta data-pagefind-meta="scripture[content]"' in page
     assert '<meta data-pagefind-meta="sermon_date[content]"' in page
+    assert f'<meta data-pagefind-filter="sermon_id[content]" content="{sermon["id"]}">' in page
     assert '<meta data-pagefind-meta="source[content]"' in page
     assert 'src="../reader.js" defer' in page, "Search result should highlight its terms"
     assert "src=\"within.js\" defer" in page, "Maintain per-sermon find"
