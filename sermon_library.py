@@ -383,7 +383,6 @@ def write_site(root,site):
  intro+='<ol id="search-hits" class="results"></ol><button id="search-more" class="more" hidden>Show 20 more results</button></section>'
  intro+='<section id="sermon-browse"><h2>Browse the sermon catalogue</h2>'
  intro+='<div class="search-panel"><div class="filter-row" style="margin-top:0"><label for="sort">Sort by:</label><select id="sort"><option value="scripture">Scripture (Madan order)</option><option value="date">Chronological / date range</option><option value="title">Title A–Z</option></select>'
- intro+='<label for="scope">Show:</label><select id="scope"><option value="">All sermons</option><option value="available">Readable texts</option><option value="missing">Not yet located</option></select>'
  intro+='<a href="missing.html">Unresolved-sermon list</a></div></div><p id="count" class="notice"></p><ol id="list" style="padding-left:0"></ol></section>'
  intro+='<p class="notice">Preaching years are taken from Madan where stated; otherwise the interface gives a documented volume-level range rather than an invented year. OCR text is not fully proofread; the original sermon volumes remain available in the main corpus.</p>'
  intro+='<script type="application/json" id="data">'+rows_json+'</script><script type="module" src="listing.js"></script></main>'
@@ -399,7 +398,7 @@ def write_site(root,site):
 // of individual sermons in a completely separate sermon-only index.
 const data=JSON.parse(document.querySelector('#data').textContent);
 const q=document.querySelector('#q');
-const sort=document.querySelector('#sort'),scope=document.querySelector('#scope');
+const sort=document.querySelector('#sort');
 const browse=document.querySelector('#sermon-browse'),list=document.querySelector('#list'),count=document.querySelector('#count');
 const searchArea=document.querySelector('#sermon-search-results'),hits=document.querySelector('#search-hits');
 const searchCount=document.querySelector('#search-count'),more=document.querySelector('#search-more');
@@ -407,7 +406,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let engine=null,all=[],shown=0,sequence=0,timer=null;
 
 function drawBrowse(){
- let items=data.filter(x=>!scope.value||x.status===scope.value);
+ let items=[...data];
  if(sort.value==='title')items.sort((a,b)=>a.title.localeCompare(b.title)||a.order-b.order);
  else if(sort.value==='date')items.sort((a,b)=>(a.date_info.earliest??a.date_info.latest??9999)
  -(b.date_info.earliest??b.date_info.latest??9999)||(a.date_info.latest??9999)
@@ -541,7 +540,7 @@ async function runSearch(){
  }
 }
 q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(runSearch,250)});
-for(const control of [sort,scope])control.addEventListener('change',drawBrowse);
+sort.addEventListener('change',drawBrowse);
 more.addEventListener('click',renderMore);
 const initial=new URLSearchParams(location.search).get('q');
 if(initial)q.value=initial;
