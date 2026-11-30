@@ -156,7 +156,7 @@ async function runSearch(){
     const scope = work.value ? ` within “${selectedWork}”` : category.value ? ` in ${category.value}` : ' across the corpus';
     count.textContent=`${all.length.toLocaleString()} matching text sections${scope}, publication years ${from}–${to}. Each result identifies the work and opens the full passage.${found.additional?' Includes '+found.additional+' extra sections found through likely OCR misreadings.':''}`;
     await renderMore();
-  }catch(err){if(mySequence===sequence)count.textContent='Search not yet available. Finish the harvesting and indexing steps first.';}
+  }catch(err){if(mySequence===sequence)count.textContent=q2?'Same-sentence search is temporarily unavailable. Please refresh or try again.':'Search not yet available. Finish the harvesting and indexing steps first.';}
 }
 function scheduleSearch(){
   ++sequence;
@@ -327,7 +327,7 @@ def make_chunks(text,target=CHUNK_WORDS):
 # Rejoin all existing reading chunks before segmentation, so a sentence crossing
 # a 1,000-word reading boundary is neither lost nor counted twice.
 _SENTENCE_END=re.compile(r"""[.!?]+["'”’)\]]*\s+""")
-_ABBREVIATION=re.compile(r"""(?:\b(?:Mr|Mrs|Ms|Dr|Rev|St|S|Prof|Bp|Bps|Fr|Gen|Exod|Lev|Num|Deut|Josh|Judg|Sam|Chron|Ps|Pss|Prov|Eccl|Isa|Jer|Ezek|Dan|Matt|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Heb|Jas|Pet|Apoc|vol|vols|chap|ch|pp|p|cf|viz|i\.e|e\.g|no|nos|etc|trans|ed|ibid|op|cit|al|sc|sqq|sq|ff|fol|lib|cap)|\b[A-Z]|\b[ivxlcdm]+)\.$""",re.I)
+_ABBREVIATION=re.compile(r"""(?:(?i:\b(?:Mr|Mrs|Ms|Dr|Rev|St|S|Prof|Bp|Bps|Fr|Gen|Exod|Lev|Num|Deut|Josh|Judg|Sam|Chron|Ps|Pss|Prov|Eccl|Isa|Jer|Ezek|Dan|Matt|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Heb|Jas|Pet|Apoc|vol|vols|chap|ch|pp|p|cf|viz|i\.e|e\.g|no|nos|etc|trans|ed|ibid|op|cit|al|sc|sqq|sq|ff|fol|lib|cap))|\b[A-Z]|\b[IVXLCDM]+)\.$""")
 
 def make_sentence_records(chunks):
     parts=[]
