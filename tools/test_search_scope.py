@@ -63,8 +63,11 @@ def main():
             assert "still-pending" not in options
             assert '<select id="category">' in page
             assert 'class="filter-or"' in page
-            assert 'id="and-toggle"' in page and '>And</button>' in page
-            assert 'id="and-row" class="query-row" hidden' in page
+            assert '<details id="and-details">' in page and '>And</summary>' in page
+            assert '<details id="and-details" open' not in page
+            assert 'id="and-row" class="query-row"' in page
+            assert 'src="search-and2.js"' in page
+            assert "style.css?v=and2" in page
             assert 'id="query-and" type="search"' in page
             assert 'id="year-from" type="number" min="1" max="9999" step="1" value="1828"' in page
             assert 'id="year-to" type="number" min="1" max="9999" step="1" value="1882"' in page
@@ -89,6 +92,10 @@ def main():
             assert "yearFrom.addEventListener('input',scheduleSearch)" in js
             assert "yearTo.addEventListener('input',scheduleSearch)" in js
             assert "searchSentences(q,q2,selected" in js
+            assert "const q2=andDetails.open?andInput.value.trim():'';" in js
+            assert "andDetails.addEventListener('toggle'" in js
+            assert "andInput.addEventListener('input',scheduleSearch)" in js
+            assert (build.SITE / "search-and2.js").read_text(encoding="utf-8") == js
             assert "url.searchParams.set('and',q2)" in js
             assert (build.SITE / "sentence_search.js").is_file()
             print("Search scope regression passed: work, category and inclusive publication-year filters.")
