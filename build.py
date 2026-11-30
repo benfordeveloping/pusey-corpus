@@ -24,6 +24,7 @@ a{color:#77502d}a:hover{color:#4c3117}header{background:#fff;border-bottom:1px s
 header .subtitle{font-size:12px;color:var(--muted)}.wrap{max-width:1000px;margin:0 auto;padding:32px 24px 75px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2}h1{font-size:clamp(30px,4.5vw,49px);margin:8px 0 12px;font-weight:500}h2{font-size:24px;font-weight:500}p.intro{color:#52616e;max-width:720px;font-size:18px}.stats{font-size:13px;color:var(--muted);margin:17px 0 28px}
 .search-panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:21px;box-shadow:0 3px 16px #30201008}.query-row{display:flex;gap:12px}.query-row input{flex:1;min-width:0;padding:12px 15px;font-size:19px;border:1px solid #c9c8c3;border-radius:7px;background:white}.query-row input:focus{outline:2px solid #9c8064}.filter-row{display:flex;gap:15px;align-items:center;margin-top:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}.filter-row select{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:white}.filter-row #work{width:min(100%,365px)}.filter-or{font-weight:600;color:var(--muted)}.filter-note{flex-basis:100%;font-size:12px}
+.and-toggle{border:0;padding:4px 0;background:none;color:#77502d;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;margin:5px 0}.and-toggle:hover{color:#4c3117}.query-row[hidden]{display:none}
 .year-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:var(--muted);font-size:13px}.year-row input{width:85px;padding:8px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit}.year-row input:focus{outline:2px solid #9c8064}.year-row input[aria-invalid="true"]{border-color:#a54c39}
 .notice{color:var(--muted);font-size:13px;margin:18px 0}.results{list-style:none;padding:0;margin:0}.result{border-bottom:1px solid var(--line);padding:23px 0}.result h3{font-size:20px;margin:0 0 2px}.result h3 a{text-decoration:none}.result .meta{font-size:13px;color:var(--muted)}.result .excerpt{font-family:Georgia,Cambria,serif;font-size:17px;line-height:1.8;color:#34322e;margin:10px 0 0}.result mark,mark{background:#ffe4a5;border-radius:2px;padding:0 2px}.more{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:7px;cursor:pointer;font:inherit;margin:24px 0}
 .catalogue{margin-top:60px}.catalogue .item{display:grid;grid-template-columns:68px 1fr auto;gap:16px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}.catalogue .item .date{color:var(--muted);font-size:13px}.catalogue .item .name{font-weight:600}.catalogue .item .source{font-size:12px;color:var(--muted)}.state{font-size:12px;white-space:nowrap;color:var(--muted)}.state.ready{color:#27664a}
@@ -38,7 +39,16 @@ h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.2}h1{font-size:clamp(30
 
 JS='''
 import {searchWithOcrVariants} from './ocr_variants.js';
+import {searchSentences} from './sentence_search.js';
 const input = document.querySelector('#query');
+const andInput = document.querySelector('#query-and');
+const andRow = document.querySelector('#and-row');
+const andToggle = document.querySelector('#and-toggle');
+function showAnd(open){
+  andRow.hidden=!open;
+  andToggle.setAttribute('aria-expanded',String(open));
+  andToggle.textContent=open?'Remove And':'And';
+}
 const category = document.querySelector('#category');
 const work = document.querySelector('#work');
 const yearFrom = document.querySelector('#year-from');
@@ -51,6 +61,8 @@ const more = document.querySelector('#more');
 const params = new URLSearchParams(location.search);
 const initial = params.get('q');
 if (initial) input.value=initial;
+const initialAnd=params.get('and');
+if(initialAnd){andInput.value=initialAnd;showAnd(true);}
 for(const [key,field] of [['from',yearFrom],['to',yearTo]]){
   const v=params.get(key);
   if(v!==null && /^[0-9]{1,4}$/.test(v) && Number(v)>=1)field.value=v;
@@ -101,8 +113,10 @@ async function runSearch(){
   const mySequence=++sequence;
   results.replaceChildren();shown=0;all=[];more.hidden=true;
   const q=input.value.trim();
+  const q2=andRow.hidden?'':andInput.value.trim();
   const url=new URL(location.href);
   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
+  if(q2)url.searchParams.set('and',q2);else url.searchParams.delete('and');
   if(work.value)url.searchParams.set('work',work.value);else url.searchParams.delete('work');
   if(category.value)url.searchParams.set('category',category.value);else url.searchParams.delete('category');
   const from=yearFrom.valueAsNumber, to=yearTo.valueAsNumber;
@@ -116,9 +130,19 @@ async function runSearch(){
   if(!validFrom||!validTo||from>to){count.textContent='Enter two valid years, with the starting year no later than the ending year.';return;}
   if(!q){count.textContent='Enter a word or phrase to search the indexed texts.';return;}
   const years=indexedYears.filter(year => year >= from && year <= to).map(String);
-  if(!years.length){count.textContent='0 matching text sections: no indexed works in this publication range.';return;}
+  if(!years.length){count.textContent='No indexed works in this publication range.';return;}
   count.textContent='Searching…';
   try{
+    if(q2){
+      count.textContent='Searching for both terms in the same sentence…';
+      const selected={from,to,work:work.value,category:category.value};
+      const matching=await searchSentences(q,q2,selected,()=>mySequence===sequence);
+      if(mySequence!==sequence)return;
+      all=matching;
+      count.textContent=all.length.toLocaleString()+' matching sentences containing both search terms, publication years '+from+'–'+to+'. Open a result to read the surrounding passage.';
+      await renderMore();
+      return;
+    }
     const p=await loadEngine();
     const options=work.value ? {filters:{work_id:work.value}} : category.value ? {filters:{category:category.value}} : {};
     if(mySequence!==sequence)return;
@@ -141,6 +165,13 @@ function scheduleSearch(){
   timer=setTimeout(runSearch,250);
 }
 input.addEventListener('input',scheduleSearch);
+andInput.addEventListener('input',scheduleSearch);
+andToggle.addEventListener('click',()=>{
+  const opening=andRow.hidden;
+  showAnd(opening);
+  if(opening)andInput.focus();
+  else {andInput.value='';scheduleSearch();}
+});
 yearFrom.addEventListener('input',scheduleSearch);
 yearTo.addEventListener('input',scheduleSearch);
 category.addEventListener('change',()=>{
@@ -153,6 +184,75 @@ work.addEventListener('change',()=>{
 });
 more.addEventListener('click',renderMore);
 if(initial)runSearch();
+'''
+
+SENTENCE_JS=r'''
+
+const WORD='[\\p{L}\\p{N}_]';
+function termText(value){
+  let text=String(value).trim().replace(/\s+/g,' ');
+  if(text.startsWith('"')&&text.endsWith('"')&&text.length>1)text=text.slice(1,-1).trim();
+  return text;
+}
+function termPattern(value){
+  const text=termText(value);
+  if(!text)return null;
+  const escaped=text.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&').replace(/['’]/g,"['’]").replace(/ +/g,'\\s+');
+  const left=/^[\p{L}\p{N}_]/u.test(text)?'(?<!'+WORD+')':'';
+  const right=/[\p{L}\p{N}_]$/u.test(text)?'(?!'+WORD+')':'';
+  return left+escaped+right;
+}
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function sentenceMatcher(first,second){
+  const a=termPattern(first),b=termPattern(second);
+  if(!a||!b)return null;
+  const firstRx=new RegExp(a,'iu'),secondRx=new RegExp(b,'iu');
+  const marker=new RegExp([a,b].sort((x,y)=>y.length-x.length).join('|'),'giu');
+  return sentence=>{
+    if(!firstRx.test(sentence)||!secondRx.test(sentence))return null;
+    let excerpt='',at=0;
+    for(const m of sentence.matchAll(marker)){
+      excerpt+=escapeHtml(sentence.slice(at,m.index))+'<mark>'+escapeHtml(m[0])+'</mark>';
+      at=m.index+m[0].length;
+    }
+    return excerpt+escapeHtml(sentence.slice(at));
+  };
+}
+let cataloguePromise;
+async function getJson(url){
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Unable to read '+url);
+  return response.json();
+}
+export async function searchSentences(first,second,scope,isCurrent=()=>true){
+  const match=sentenceMatcher(first,second);
+  if(!match)return [];
+  if(!cataloguePromise)cataloguePromise=getJson('./catalogue.json').catch(error=>{cataloguePromise=null;throw error;});
+  const catalogue=await cataloguePromise;
+  const works=catalogue.works.filter(w=>w.status==='indexed'&&Number(w.year)>=scope.from&&Number(w.year)<=scope.to
+    &&(!scope.work||w.id===scope.work)&&(!scope.category||w.category===scope.category))
+    .sort((a,b)=>Number(a.year)-Number(b.year)||a.title.localeCompare(b.title));
+  const grouped=new Array(works.length);
+  let next=0;
+  async function worker(){
+    while(isCurrent()&&next<works.length){
+      const index=next++,w=works[index],id=encodeURIComponent(w.id);
+      const source=await getJson('./works/'+id+'/sentences.json');
+      if(!isCurrent())return;
+      const hits=[];
+      for(const [section,sentence] of source.sentences){
+        const excerpt=match(sentence);
+        if(excerpt===null)continue;
+        const url='./works/'+id+'/'+String(section).padStart(4,'0')+'.html?highlight='+encodeURIComponent(termText(first)+' '+termText(second));
+        const data={url,excerpt,meta:{work:w.title,year:String(w.year),section:'Section '+section+' of '+source.sections}};
+        hits.push({data:async()=>data});
+      }
+      grouped[index]=hits;
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(6,works.length)},()=>worker()));
+  return isCurrent()?grouped.flat():[];
+}
 '''
 
 READER_JS='''
@@ -222,6 +322,50 @@ def make_chunks(text,target=CHUNK_WORDS):
         if not span:break
         yield text[span[0].start():span[-1].end()]
 
+
+# The sentence index is separate from Pagefind and preserves existing section URLs.
+# Rejoin all existing reading chunks before segmentation, so a sentence crossing
+# a 1,000-word reading boundary is neither lost nor counted twice.
+_SENTENCE_END=re.compile(r"""[.!?]+["'”’)\]]*\s+""")
+_ABBREVIATION=re.compile(r"""(?:\b(?:Mr|Mrs|Ms|Dr|Rev|St|S|Prof|Bp|Bps|Fr|Gen|Exod|Lev|Num|Deut|Josh|Judg|Sam|Chron|Ps|Pss|Prov|Eccl|Isa|Jer|Ezek|Dan|Matt|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Heb|Jas|Pet|Apoc|vol|vols|chap|ch|pp|p|cf|viz|i\.e|e\.g|no|nos|etc|trans|ed|ibid|op|cit|al|sc|sqq|sq|ff|fol|lib|cap)|\b[A-Z]|\b[ivxlcdm]+)\.$""",re.I)
+
+def make_sentence_records(chunks):
+    parts=[]
+    ends=[]
+    offset=0
+    for chunk in chunks:
+        part=re.sub(r'\s+',' ',chunk).strip()
+        if not part:
+            continue
+        parts.append(part)
+        offset+=len(part)
+        ends.append(offset)
+        offset+=1
+    text=' '.join(parts)
+    start=0
+    section=0
+    for boundary in _SENTENCE_END.finditer(text):
+        stop=boundary.end()
+        punct=boundary.group().rstrip()
+        # Common scholarly abbreviations, Roman numerals and initials are not
+        # sentence ends. Other punctuation follows the printed OCR.
+        prefix=text[max(start,boundary.start()-35):boundary.start()+1]
+        if punct.startswith('.') and not punct.startswith('..') and _ABBREVIATION.search(prefix):
+            continue
+        while section+1<len(ends) and start>=ends[section]:
+            section+=1
+        sentence=text[start:stop].strip()
+        if sentence:
+            yield [section+1,sentence]
+        start=stop
+    if start<len(text):
+        while section+1<len(ends) and start>=ends[section]:
+            section+=1
+        sentence=text[start:].strip()
+        if sentence:
+            yield [section+1,sentence]
+
+
 def render_paragraphs(s):
     parts=re.split(r'\n\s*\n+',s.strip())
     return '\n'.join(f'<p>{html.escape(p.strip())}</p>' for p in parts if p.strip())
@@ -240,6 +384,7 @@ def main():
     WORKSDIR.mkdir(exist_ok=True)
     (SITE/'style.css').write_text(CSS,encoding='utf8')
     (SITE/'search.js').write_text(JS,encoding='utf8')
+    (SITE/'sentence_search.js').write_text(SENTENCE_JS,encoding='utf8')
     (SITE/'reader.js').write_text(READER_JS,encoding='utf8')
     (SITE/'.nojekyll').touch()
     indexed=[];rows=[];total_words=0;section_total=0
@@ -270,6 +415,7 @@ def main():
             else:
                 place=WORKSDIR/slug
                 place.mkdir(exist_ok=True)
+                (place/'sentences.json').write_text(json.dumps({'sections':len(chunks),'sentences':list(make_sentence_records(chunks))},ensure_ascii=False,separators=(',',':')),encoding='utf8')
                 # Remove obsolete numbered pages on rebuild.
                 for old in place.glob('*.html'):old.unlink()
                 wc=len(re.findall(r'\b\w+\b',source))
@@ -309,7 +455,7 @@ def main():
     )
     if indexed:
         indexed_years=','.join(str(year) for year in sorted({w['year'] for w in indexed}))
-        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div><div class="year-row" id="publication-years" data-years="'''+indexed_years+'''"><span>Publication years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search.js"></script>'''
+        search='''<section id="complete-works-search" class="search-panel"><label for="query" class="eyebrow">Search the corpus</label><div class="query-row"><input id="query" type="search" placeholder="Enter a word or phrase…" autocomplete="off" spellcheck="false"></div><button type="button" id="and-toggle" class="and-toggle" aria-expanded="false" aria-controls="and-row">And</button><div id="and-row" class="query-row" hidden><input id="query-and" type="search" aria-label="Second word or phrase in the same sentence" placeholder="And also in the same sentence…" autocomplete="off" spellcheck="false"></div><div class="filter-row"><label for="category">Category:</label><select id="category"><option value="">All categories</option>'''+select+'''</select><span class="filter-or" aria-hidden="true">or</span><label for="work">Work:</label><select id="work"><option value="">All works</option>'''+work_options+'''</select><span class="filter-note">Choose a category or one work. Original OCR may contain recognition errors.</span></div><div class="year-row" id="publication-years" data-years="'''+indexed_years+'''"><span>Publication years:</span><label for="year-from">From</label><input id="year-from" type="number" min="1" max="9999" step="1" value="1828"><label for="year-to">to</label><input id="year-to" type="number" min="1" max="9999" step="1" value="1882"></div></section><p id="result-count" class="notice" role="status">Enter a word or phrase to search the indexed texts.</p><ol id="results" class="results"></ol><button id="more" class="more" hidden>Show 20 more results</button><script type="module" src="search.js"></script>'''
     else:
         search='<section id="complete-works-search" class="search-panel"><p><strong>Corpus is not indexed yet.</strong> The collection framework and bibliography are in place. Run the harvester to download OCR and rebuild the site, then run Pagefind to enable search.</p></section>'
     body=f'''<main class="wrap"><div class="eyebrow">The Digital Concordance</div><h1>The Works of E. B. Pusey</h1><p class="intro">Search Pusey’s own writings across theology, sermons, tracts, commentary, and correspondence. For translated or edited works, only his personally written introduction or preface is included. Search results identify the work immediately and open the text in full context.</p><nav class="collection-nav" aria-label="Explore the collections"><a class="sermons-button" href="#complete-works-search">Complete Works</a><a class="sermons-button" href="sermons/index.html">Sermons</a><a class="sermons-button" href="liddon/index.html">Liddon's Biography</a></nav><div class="stats">{len(indexed)} works indexed · {total_words:,} searchable words · {section_total:,} reading sections · {len(catalog)} bibliography items</div>{search}<section class="catalogue"><h2>Bibliography &amp; collection progress</h2><p class="notice">Based on the Bibliography of Major Works by Ben Jefferies, extracted from the Falconer Madan Bibliography at the end of Liddon's biography of E.B. Pusey</p>{''.join(blocks)}</section></main>'''
